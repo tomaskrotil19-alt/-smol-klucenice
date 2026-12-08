@@ -1,20 +1,228 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMOL Klučenice</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#f6f7f8;color:#173042}
-.hero{min-height:100vh;background:url('/hero.png') center/cover no-repeat;display:flex;align-items:flex-end}
-.bar{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.92);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.brand{font-weight:800;font-size:26px}.btn{background:#0d566d;color:white;padding:12px 18px;border-radius:28px;text-decoration:none;font-weight:700}
-.panel{margin:0 24px 24px;background:rgba(4,38,53,.86);color:white;padding:28px;border-radius:20px;max-width:620px}
-.panel h1{font-size:54px;margin:0 0 8px}.panel p{font-size:22px}.links{display:flex;gap:12px;flex-wrap:wrap}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMOL Klučenice</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7f8;
+      color: #173042;
+    }
+
+    /* HLAVIČKA */
+    .header {
+      min-height: 78px;
+      padding: 12px 5%;
+      background: rgba(255,255,255,0.97);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.05;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .member-button {
+      display: inline-block;
+      background: #116b80;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+
+    /* ÚVODNÍ OBRÁZEK */
+    .hero {
+      min-height: 620px;
+      background-image:
+        linear-gradient(rgba(7,38,53,0.18), rgba(7,38,53,0.45)),
+        url('/hero.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 55px 6%;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 650px;
+      background: rgba(13,54,69,0.92);
+      color: white;
+      padding: 38px;
+      border-radius: 28px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 18px;
+      font-size: clamp(44px, 7vw, 78px);
+      line-height: 1.05;
+    }
+
+    .hero-card p {
+      margin: 0 0 28px;
+      font-size: 23px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 25px;
+      background: #0c829b;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    /* OBSAH */
+    .content {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 5%;
+    }
+
+    .content h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .content p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* MOBIL */
+    @media (max-width: 600px) {
+      .header {
+        min-height: 68px;
+        padding: 10px 16px;
+      }
+
+      .logo {
+        font-size: 21px;
+        max-width: 180px;
+      }
+
+      .member-button {
+        font-size: 14px;
+        padding: 11px 15px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 68px);
+        padding: 20px 16px 28px;
+        background-position: center center;
+      }
+
+      .hero-card {
+        padding: 25px 22px;
+        border-radius: 22px;
+      }
+
+      .hero-card h1 {
+        font-size: 44px;
+        line-height: 1.05;
+        margin-bottom: 15px;
+      }
+
+      .hero-card p {
+        font-size: 19px;
+        margin-bottom: 22px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+        text-align: center;
+      }
+
+      .content {
+        padding: 35px 20px;
+      }
+
+      .content h2 {
+        font-size: 27px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .logo {
+        font-size: 18px;
+      }
+
+      .member-button {
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+
+      .hero-card h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="bar"><div class="brand">⚓ SMOL KLUČENICE</div><a class="btn" href="/login/">Vstup pro členy</a></div>
-<section class="hero"><div class="panel"><h1>SMOL Klučenice</h1><p>Parta, společné akce a vzpomínky na jednom místě.</p><div class="links"><a class="btn" href="/login/">Přihlásit se</a><a class="btn" href="#kontakt">Kontakty</a></div></div></section>
-<section id="kontakt" style="padding:40px 24px"><h2>Kontakty</h2><p>Veřejné kontakty a základní informace může správce později upravit v administraci.</p></section>
-</body></html>
+
+  <header class="header">
+    <div class="logo">⚓ SMOL KLUČENICE</div>
+    <a class="member-button" href="/login/">Vstup pro členy</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h1>SMOL<br>Klučenice</h1>
+        <p>Parta, společné akce a vzpomínky na jednom místě.</p>
+
+        <div class="buttons">
+          <a class="button" href="/login/">Přihlásit se</a>
+          <a class="button" href="#kontakt">Kontakty</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="kontakt">
+      <h2>Kontakty</h2>
+      <p>
+        Veřejné kontakty a základní informace může správce později upravit v administraci.
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>
