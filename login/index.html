@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Přihlášení | SMOL Klučenice</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#123d4c;color:#173042;min-height:100vh;display:grid;place-items:center}
+.card{background:white;padding:34px;border-radius:24px;width:min(92vw,520px);box-shadow:0 20px 50px #0003}
+h1{font-size:48px;margin:0 0 12px}.muted{color:#657780}.btn{display:inline-block;background:#0d566d;color:white;padding:14px 20px;border-radius:28px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Přihlášení</h1>
+<p class="muted">Pro správce a schválené členy SMOL Klučenice.</p>
+<p><button class="btn" id="loginBtn">Přihlásit se</button></p>
+<p><a href="/">← Zpět na SMOL Klučenice</a></p>
+</div>
+<script>
+const id=window.netlifyIdentity;
+id.on('init', user => { if(user){ location.href='/admin/'; } });
+id.on('login', user => { id.close(); location.href='/admin/'; });
+document.getElementById('loginBtn').onclick=()=>id.open('login');
+id.init();
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrace | SMOL Klučenice</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f3;color:#173042}
+header{background:#0d3f52;color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:980px;margin:28px auto;padding:0 18px}.box{background:white;border-radius:20px;padding:24px;box-shadow:0 8px 28px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:white;border-radius:18px;padding:20px;box-shadow:0 6px 20px #0001}.pill{background:#dcebed;padding:6px 10px;border-radius:999px;font-size:13px}
+button{border:0;background:#0d566d;color:white;padding:10px 16px;border-radius:22px;font-weight:700;cursor:pointer}
+.small{color:#6b7b82}
+</style>
+</head>
+<body>
+<header><strong>⚓ SMOL ADMINISTRACE</strong><button id="logout">Odhlásit</button></header>
+<main>
+<div class="box">
+<h1>Administrace</h1>
+<p id="who" class="small">Ověřuji přihlášení…</p>
+<span class="pill">Role: admin</span>
+</div>
+<div class="grid">
+<div class="card"><h2>Aktuality</h2><p>Přidávání a úpravy novinek.</p><strong>Připravujeme napojení obsahu.</strong></div>
+<div class="card"><h2>Akce</h2><p>Termíny, místo, popis a informace.</p><strong>Připravujeme napojení obsahu.</strong></div>
+<div class="card"><h2>Fotogalerie</h2><p>Nahrávání fotek a alba.</p><strong>Připravujeme napojení obsahu.</strong></div>
+<div class="card"><h2>Členové</h2><p>Schvalování a správa členů.</p><strong>Řídí Netlify Identity.</strong></div>
+<div class="card"><h2>Kontakty</h2><p>Správce, vedoucí a veřejné kontakty.</p><strong>Připravujeme napojení obsahu.</strong></div>
+<div class="card"><h2>Nastavení</h2><p>Název webu a základní údaje.</p><strong>Připravujeme napojení obsahu.</strong></div>
+</div>
+</main>
+<script>
+const id=window.netlifyIdentity;
+id.on('init', user => {
+  if(!user){ location.href='/login/'; return; }
+  const roles=(user.app_metadata && user.app_metadata.roles)||[];
+  if(!roles.includes('admin')){
+    document.body.innerHTML='<main style="padding:40px"><h1>Přístup odepřen</h1><p>Nemáte roli admin.</p><p><a href="/">Zpět na web</a></p></main>';
+    return;
+  }
+  document.getElementById('who').textContent='Přihlášen: '+user.email;
+});
+id.on('logout',()=>location.href='/');
+document.getElementById('logout').onclick=()=>id.logout();
+id.init();
+</script>
+</body></html>
