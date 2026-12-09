@@ -1,200 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,
-viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4053">
 <title>SMOL Klučenice</title>
-
 <style>
-* { box-sizing: border-box; }
-
-html, body {
-margin: 0;
-padding: 0;
-width: 100%;
-overflow-x: hidden;
-font-family: Arial, Helvetica, sans-serif;
-background: #f4f7f8;
-color: #173042;
-}
-
-header {
-width: 100%;
-height: 70px;
-padding: 10px 16px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-background: #ffffff;
-}
-
-.logo {
-display: flex;
-align-items: center;
-gap: 8px;
-font-size: 19px;
-line-height: 1.05;
-font-weight: 800;
-}
-
-.logo-icon { font-size: 25px; }
-
-.login-top {
-background: #14778b;
-color: white;
-text-decoration: none;
-padding: 11px 15px;
-border-radius: 25px;
-font-size: 14px;
-font-weight: 700;
-white-space: nowrap;
-}
-
-.hero {
-position: relative;
-min-height: calc(100svh - 70px);
-width: 100%;
-background:
-linear-gradient(to bottom, rgba(4,30,42,0.08), rgba(4,30,42,0.38)),
-url("/hero.png") center center / cover no-repeat;
-display: flex;
-align-items: flex-end;
-padding: 18px;
-}
-
-.card {
-width: 100%;
-background: rgba(8,57,72,0.94);
-color: white;
-padding: 24px 20px;
-border-radius: 22px;
-margin-bottom: 5px;
-}
-
-.card h1 {
-margin: 0 0 12px;
-font-size: 42px;
-line-height: 1;
-}
-
-.card p {
-margin: 0 0 20px;
-font-size: 18px;
-line-height: 1.45;
-}
-
-.buttons {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 10px;
-}
-
-.button {
-min-height: 48px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: #1192aa;
-color: white;
-text-decoration: none;
-border-radius: 24px;
-font-size: 16px;
-font-weight: 700;
-}
-
-.contact {
-background: white;
-padding: 35px 20px 50px;
-}
-
-.contact h2 {
-margin: 0 0 12px;
-font-size: 27px;
-}
-
-.contact p {
-margin: 0;
-color: #596b74;
-font-size: 16px;
-line-height: 1.55;
-}
-
-@media (min-width: 700px) {
-header {
-height: 82px;
-padding: 14px 5%;
-}
-
-.logo { font-size: 26px; }
-
-.login-top {
-font-size: 16px;
-padding: 13px 22px;
-}
-
-.hero {
-min-height: 650px;
-padding: 45px 6%;
-}
-
-.card {
-max-width: 620px;
-padding: 36px;
-}
-
-.card h1 { font-size: 66px; }
-.card p { font-size: 22px; }
-
-.contact { padding: 50px 6%; }
-}
-
-@media (max-width: 370px) {
-.logo { font-size: 16px; }
-.logo-icon { font-size: 21px; }
-
-.login-top {
-padding: 10px 12px;
-font-size: 13px;
-}
-
-.card h1 { font-size: 36px; }
-
-.buttons { grid-template-columns: 1fr; }
-}
+:root{--ink:#123247;--sea:#0d6f86;--sea2:#1395ae;--paper:#f4f7f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+.topbar{height:74px;padding:10px clamp(16px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.97);box-shadow:0 2px 18px #00000012;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.015em;min-width:0}
+.brand svg{width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 2px 2px #0002)}
+.brand span{font-size:clamp(18px,3vw,26px);white-space:nowrap}
+.top-login,.cta{border:0;text-decoration:none;background:var(--sea);color:#fff;font-weight:800;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px}
+.hero{min-height:calc(100svh - 74px);position:relative;background:linear-gradient(180deg,rgba(4,26,38,.06) 20%,rgba(4,26,38,.58) 100%),url('/hero.png') center 46%/cover no-repeat;display:flex;align-items:flex-end;padding:clamp(16px,5vw,56px)}
+.hero-card{width:min(590px,100%);color:#fff;background:linear-gradient(145deg,rgba(6,47,63,.94),rgba(8,66,82,.89));border:1px solid #ffffff2e;border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:0 22px 60px #00182159;backdrop-filter:blur(8px)}
+.kicker{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin-bottom:12px}.kicker::before{content:"";width:28px;height:2px;background:#64d0e3;border-radius:2px}
+h1{font-size:clamp(42px,8vw,72px);line-height:.98;margin:0 0 16px;letter-spacing:-.03em}.hero-card p{font-size:clamp(17px,2.4vw,22px);line-height:1.45;margin:0 0 24px;max-width:520px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.cta{background:var(--sea2);min-width:145px}.cta.alt{background:transparent;border:1px solid #ffffff88}
+.info{max-width:1040px;margin:auto;padding:42px 20px 56px}.info h2{margin:0 0 8px;font-size:30px}.info p{margin:0;color:#61747c;font-size:17px;line-height:1.6}
+@media(max-width:620px){.topbar{height:68px;padding:8px 14px}.brand{gap:7px}.brand svg{width:32px;height:32px;flex-basis:32px}.brand span{font-size:18px}.top-login{font-size:14px;padding:9px 14px;min-height:40px}.hero{min-height:calc(100svh - 68px);padding:14px;background-position:58% center}.hero-card{padding:21px 18px;border-radius:22px;margin-bottom:2px}h1{font-size:44px;margin-bottom:12px}.hero-card p{font-size:17px;margin-bottom:18px}.kicker{font-size:11px;margin-bottom:10px}.actions{display:grid;grid-template-columns:1fr 1fr}.cta{min-width:0;padding:10px 8px;font-size:15px}.info{padding:32px 18px 44px}}
+@media(max-width:390px){.brand span{font-size:16px}.top-login{font-size:13px;padding:8px 11px}.actions{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">
-<span class="logo-icon">⚓</span>
-<span>SMOL KLUČENICE</span>
-</div>
-
-<a class="login-top" href="/login/">Vstup pro členy</a>
+<header class="topbar">
+  <div class="brand" aria-label="SMOL Klučenice">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="a" x1="0" x2="1"><stop stop-color="#0b526a"/><stop offset="1" stop-color="#1595ad"/></linearGradient></defs><path fill="url(#a)" d="M29 5h6v9.2c5.8 1.4 10 6.6 10 12.8 0 1.7-.3 3.3-.9 4.8h-6.7a7.1 7.1 0 1 0-10.8 0h-6.7A13 13 0 0 1 29 14.2V5Z"/><path fill="#123247" d="M11 30h16v6H17c1.7 9 6.6 14.4 12 16.3V34h6v18.3C40.4 50.4 45.3 45 47 36H37v-6h16c0 16.2-8.2 27.1-21 29-12.8-1.9-21-12.8-21-29Z"/><circle cx="32" cy="8" r="5" fill="#123247"/></svg>
+    <span>SMOL KLUČENICE</span>
+  </div>
+  <a class="top-login" href="/login/">Vstup pro členy</a>
 </header>
-
 <main>
-<section class="hero">
-<div class="card">
-<h1>SMOL<br>Klučenice</h1>
-<p>Parta, společné akce a vzpomínky na jednom místě.</p>
-
-<div class="buttons">
-<a class="button" href="/login/">Přihlásit se</a>
-<a class="button" href="#kontakt">Kontakty</a>
-</div>
-</div>
-</section>
-
-<section class="contact" id="kontakt">
-<h2>Kontakty</h2>
-<p>Informace a kontakty SMOL Klučenice.</p>
-</section>
+<section class="hero"><div class="hero-card"><div class="kicker">Komunita u vody</div><h1>SMOL<br>Klučenice</h1><p>Parta, společné akce a vzpomínky na jednom místě.</p><div class="actions"><a class="cta" href="/login/">Přihlásit se</a><a class="cta alt" href="#kontakt">Kontakty</a></div></div></section>
+<section class="info" id="kontakt"><h2>Kontakty</h2><p>Informace a kontakty SMOL Klučenice.</p></section>
 </main>
-
+<script type="module">
+import { handleAuthCallback } from 'https://esm.sh/@netlify/identity@2.0.1';
+const hasAuthHash=/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/.test(location.hash);
+if(hasAuthHash){
+  try{
+    const result=await handleAuthCallback();
+    if(result?.type==='recovery') location.replace('/login/?mode=reset');
+    else if(result?.type==='invite' && result.token) location.replace('/login/?mode=invite&token='+encodeURIComponent(result.token));
+    else if(result) location.replace('/login/');
+  }catch(e){location.replace('/login/?authError='+encodeURIComponent(e?.message||'Ověření odkazu se nepodařilo.'));}
+}
+</script>
 </body>
 </html>
