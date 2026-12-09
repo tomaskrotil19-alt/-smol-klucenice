@@ -4,50 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4053">
-<title>SMOL Klučenice</title>
+<title>Přihlášení | SMOL Klučenice</title>
 <style>
-:root{--ink:#123247;--sea:#0d6f86;--sea2:#1395ae;--paper:#f4f7f8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
-.topbar{height:74px;padding:10px clamp(16px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.97);box-shadow:0 2px 18px #00000012;position:relative;z-index:10}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.015em;min-width:0}
-.brand svg{width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 2px 2px #0002)}
-.brand span{font-size:clamp(18px,3vw,26px);white-space:nowrap}
-.top-login,.cta{border:0;text-decoration:none;background:var(--sea);color:#fff;font-weight:800;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px}
-.hero{min-height:calc(100svh - 74px);position:relative;background:linear-gradient(180deg,rgba(4,26,38,.06) 20%,rgba(4,26,38,.58) 100%),url('/hero.png') center 46%/cover no-repeat;display:flex;align-items:flex-end;padding:clamp(16px,5vw,56px)}
-.hero-card{width:min(590px,100%);color:#fff;background:linear-gradient(145deg,rgba(6,47,63,.94),rgba(8,66,82,.89));border:1px solid #ffffff2e;border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:0 22px 60px #00182159;backdrop-filter:blur(8px)}
-.kicker{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin-bottom:12px}.kicker::before{content:"";width:28px;height:2px;background:#64d0e3;border-radius:2px}
-h1{font-size:clamp(42px,8vw,72px);line-height:.98;margin:0 0 16px;letter-spacing:-.03em}.hero-card p{font-size:clamp(17px,2.4vw,22px);line-height:1.45;margin:0 0 24px;max-width:520px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}.cta{background:var(--sea2);min-width:145px}.cta.alt{background:transparent;border:1px solid #ffffff88}
-.info{max-width:1040px;margin:auto;padding:42px 20px 56px}.info h2{margin:0 0 8px;font-size:30px}.info p{margin:0;color:#61747c;font-size:17px;line-height:1.6}
-@media(max-width:620px){.topbar{height:68px;padding:8px 14px}.brand{gap:7px}.brand svg{width:32px;height:32px;flex-basis:32px}.brand span{font-size:18px}.top-login{font-size:14px;padding:9px 14px;min-height:40px}.hero{min-height:calc(100svh - 68px);padding:14px;background-position:58% center}.hero-card{padding:21px 18px;border-radius:22px;margin-bottom:2px}h1{font-size:44px;margin-bottom:12px}.hero-card p{font-size:17px;margin-bottom:18px}.kicker{font-size:11px;margin-bottom:10px}.actions{display:grid;grid-template-columns:1fr 1fr}.cta{min-width:0;padding:10px 8px;font-size:15px}.info{padding:32px 18px 44px}}
-@media(max-width:390px){.brand span{font-size:16px}.top-login{font-size:13px;padding:8px 11px}.actions{grid-template-columns:1fr}}
+:root{--ink:#123247;--sea:#0d6f86;--sea2:#1395ae;--muted:#667981;--paper:#eef3f4;--danger:#a42d2d;--ok:#176b4a}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(160deg,#08384a 0%,#0d6175 48%,#eaf0f1 48%,#f6f8f8 100%);display:grid;place-items:center;padding:18px}
+.shell{width:min(100%,520px)}.brand{display:flex;justify-content:center;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:22px;margin:0 0 16px}.brand svg{width:38px;height:38px}
+.card{background:#fff;border-radius:28px;padding:30px;box-shadow:0 24px 70px #001d2850;border:1px solid #ffffff90}h1{font-size:38px;margin:0 0 8px;letter-spacing:-.03em}.lead{color:var(--muted);line-height:1.5;margin:0 0 24px}
+.panel{display:none}.panel.active{display:block}.field{margin:14px 0}.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}.field input{width:100%;min-height:50px;border:1px solid #c8d4d8;border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;outline:none}.field input:focus{border-color:var(--sea2);box-shadow:0 0 0 3px #1495ae1f}
+button,.btnlink{width:100%;min-height:50px;border:0;border-radius:999px;background:var(--sea);color:white;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:10px 16px}button:hover{background:#095d72}button:disabled{opacity:.55;cursor:wait}.secondary{background:#edf4f5;color:var(--sea);margin-top:10px}.textlink{border:0;background:none;color:var(--sea);font-weight:800;padding:7px 0;min-height:auto;width:auto;display:inline;cursor:pointer}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}.back{color:#60747d;text-decoration:none;font-weight:700}
+.msg{display:none;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.4}.msg.show{display:block}.msg.error{background:#fff0f0;color:var(--danger);border:1px solid #f0caca}.msg.ok{background:#effaf5;color:var(--ok);border:1px solid #c5e8d8}.fine{font-size:13px;color:var(--muted);line-height:1.45;margin-top:14px}
+@media(max-width:520px){body{padding:12px}.card{padding:24px 18px;border-radius:22px}h1{font-size:32px}.brand{font-size:19px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand" aria-label="SMOL Klučenice">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="a" x1="0" x2="1"><stop stop-color="#0b526a"/><stop offset="1" stop-color="#1595ad"/></linearGradient></defs><path fill="url(#a)" d="M29 5h6v9.2c5.8 1.4 10 6.6 10 12.8 0 1.7-.3 3.3-.9 4.8h-6.7a7.1 7.1 0 1 0-10.8 0h-6.7A13 13 0 0 1 29 14.2V5Z"/><path fill="#123247" d="M11 30h16v6H17c1.7 9 6.6 14.4 12 16.3V34h6v18.3C40.4 50.4 45.3 45 47 36H37v-6h16c0 16.2-8.2 27.1-21 29-12.8-1.9-21-12.8-21-29Z"/><circle cx="32" cy="8" r="5" fill="#123247"/></svg>
-    <span>SMOL KLUČENICE</span>
+<div class="shell">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#6bd0df" d="M29 5h6v9.2c5.8 1.4 10 6.6 10 12.8 0 1.7-.3 3.3-.9 4.8h-6.7a7.1 7.1 0 1 0-10.8 0h-6.7A13 13 0 0 1 29 14.2V5Z"/><path fill="#fff" d="M11 30h16v6H17c1.7 9 6.6 14.4 12 16.3V34h6v18.3C40.4 50.4 45.3 45 47 36H37v-6h16c0 16.2-8.2 27.1-21 29-12.8-1.9-21-12.8-21-29Z"/><circle cx="32" cy="8" r="5" fill="#fff"/></svg>
+    SMOL KLUČENICE
   </div>
-  <a class="top-login" href="/login/">Vstup pro členy</a>
-</header>
-<main>
-<section class="hero"><div class="hero-card"><div class="kicker">Komunita u vody</div><h1>SMOL<br>Klučenice</h1><p>Parta, společné akce a vzpomínky na jednom místě.</p><div class="actions"><a class="cta" href="/login/">Přihlásit se</a><a class="cta alt" href="#kontakt">Kontakty</a></div></div></section>
-<section class="info" id="kontakt"><h2>Kontakty</h2><p>Informace a kontakty SMOL Klučenice.</p></section>
-</main>
+  <div class="card">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+    <section id="loginPanel" class="panel active">
+      <h1>Přihlášení</h1>
+      <p class="lead">Pro správce a schválené členy SMOL Klučenice.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="password">Heslo</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button id="loginSubmit" type="submit">Přihlásit se</button>
+      </form>
+      <div class="row"><button id="forgotBtn" class="textlink" type="button">Zapomenuté heslo</button><a class="back" href="/">← Zpět na web</a></div>
+    </section>
+
+    <section id="forgotPanel" class="panel">
+      <h1>Obnova hesla</h1>
+      <p class="lead">Zadej e-mail účtu. Pošleme ti odkaz pro nastavení nového hesla.</p>
+      <form id="forgotForm">
+        <div class="field"><label for="forgotEmail">E-mail</label><input id="forgotEmail" type="email" autocomplete="email" required></div>
+        <button id="forgotSubmit" type="submit">Poslat odkaz</button>
+      </form>
+      <button id="backLogin" class="secondary" type="button">Zpět na přihlášení</button>
+      <p class="fine">Netlify může omezit opakované odeslání resetovacího e-mailu přibližně na jeden požadavek za 15 minut.</p>
+    </section>
+
+    <section id="resetPanel" class="panel">
+      <h1>Nové heslo</h1>
+      <p class="lead">Zadej nové heslo dvakrát.</p>
+      <form id="resetForm">
+        <div class="field"><label for="newPassword">Nové heslo</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="field"><label for="newPassword2">Nové heslo znovu</label><input id="newPassword2" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button id="resetSubmit" type="submit">Uložit nové heslo</button>
+      </form>
+    </section>
+
+    <section id="invitePanel" class="panel">
+      <h1>Dokončení účtu</h1>
+      <p class="lead">Nastav si heslo pro pozvánku do SMOL Klučenice.</p>
+      <form id="inviteForm">
+        <div class="field"><label for="invitePassword">Heslo</label><input id="invitePassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button id="inviteSubmit" type="submit">Dokončit registraci</button>
+      </form>
+    </section>
+  </div>
+</div>
+
 <script type="module">
-import { handleAuthCallback } from 'https://esm.sh/@netlify/identity@2.0.1';
-const hasAuthHash=/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/.test(location.hash);
-if(hasAuthHash){
-  try{
+import { login, requestPasswordRecovery, handleAuthCallback, updateUser, getUser, acceptInvite } from 'https://esm.sh/@netlify/identity@2.0.1';
+
+const $=s=>document.querySelector(s);
+const panels=['loginPanel','forgotPanel','resetPanel','invitePanel'];
+function showPanel(id){panels.forEach(p=>$('#'+p).classList.toggle('active',p===id));clearMsg();}
+function clearMsg(){const m=$('#msg');m.className='msg';m.textContent='';}
+function message(text,type='ok'){const m=$('#msg');m.textContent=text;m.className='msg show '+type;}
+function busy(btn,on){btn.disabled=on;}
+function friendly(err){const raw=String(err?.message||err||'Nastala chyba.');if(/invalid login|invalid credentials/i.test(raw))return 'E-mail nebo heslo není správné.';if(/rate|too many|429/i.test(raw))return 'Požadavek byl odeslán příliš často. Zkus to později.';if(/expired/i.test(raw))return 'Odkaz už vypršel. Pošli si nový reset hesla.';return raw;}
+
+const params=new URLSearchParams(location.search);
+const authError=params.get('authError');
+if(authError) message(authError,'error');
+
+try{
+  if(/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/.test(location.hash)){
     const result=await handleAuthCallback();
-    if(result?.type==='recovery') location.replace('/login/?mode=reset');
-    else if(result?.type==='invite' && result.token) location.replace('/login/?mode=invite&token='+encodeURIComponent(result.token));
-    else if(result) location.replace('/login/');
-  }catch(e){location.replace('/login/?authError='+encodeURIComponent(e?.message||'Ověření odkazu se nepodařilo.'));}
-}
+    if(result?.type==='recovery'){history.replaceState({},'',location.pathname+'?mode=reset');showPanel('resetPanel');}
+    else if(result?.type==='invite'&&result.token){history.replaceState({},'',location.pathname+'?mode=invite&token='+encodeURIComponent(result.token));showPanel('invitePanel');}
+  }
+}catch(e){message(friendly(e),'error');}
+
+const mode=new URLSearchParams(location.search).get('mode');
+if(mode==='reset') showPanel('resetPanel');
+if(mode==='invite') showPanel('invitePanel');
+if(!mode){try{const user=await getUser();if(user) location.replace('/admin/');}catch(_){} }
+
+$('#forgotBtn').onclick=()=>{ $('#forgotEmail').value=$('#email').value; showPanel('forgotPanel'); };
+$('#backLogin').onclick=()=>showPanel('loginPanel');
+
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();clearMsg();busy($('#loginSubmit'),true);
+  try{await login($('#email').value.trim(),$('#password').value);location.replace('/admin/');}
+  catch(err){message(friendly(err),'error');busy($('#loginSubmit'),false);}
+});
+
+$('#forgotForm').addEventListener('submit',async e=>{
+  e.preventDefault();clearMsg();busy($('#forgotSubmit'),true);
+  try{await requestPasswordRecovery($('#forgotEmail').value.trim());message('Odkaz pro nové heslo byl odeslán. Zkontroluj e-mail i spam.','ok');}
+  catch(err){message(friendly(err),'error');}
+  finally{busy($('#forgotSubmit'),false);}
+});
+
+$('#resetForm').addEventListener('submit',async e=>{
+  e.preventDefault();clearMsg();const a=$('#newPassword').value,b=$('#newPassword2').value;
+  if(a!==b){message('Hesla se neshodují.','error');return;}
+  busy($('#resetSubmit'),true);
+  try{await updateUser({password:a});message('Heslo bylo změněno. Přesměrovávám do administrace…','ok');setTimeout(()=>location.replace('/admin/'),700);}
+  catch(err){message(friendly(err),'error');busy($('#resetSubmit'),false);}
+});
+
+$('#inviteForm').addEventListener('submit',async e=>{
+  e.preventDefault();clearMsg();const token=new URLSearchParams(location.search).get('token');
+  if(!token){message('Pozvánka neobsahuje platný token.','error');return;}
+  busy($('#inviteSubmit'),true);
+  try{await acceptInvite(token,$('#invitePassword').value);message('Účet je připraven. Přesměrovávám…','ok');setTimeout(()=>location.replace('/admin/'),700);}
+  catch(err){message(friendly(err),'error');busy($('#inviteSubmit'),false);}
+});
 </script>
 </body>
 </html>
