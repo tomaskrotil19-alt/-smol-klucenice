@@ -2,272 +2,97 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4053">
 <title>Administrace | SMOL Klučenice</title>
 
 <style>
 :root{
-  --ink:#123247;
-  --sea:#0d6f86;
-  --sea2:#1395ae;
-  --paper:#eef3f4;
-  --muted:#677980;
-  --danger:#a42d2d;
-  --ok:#176b4a
+--ink:#123247;
+--sea:#0d6f86;
+--sea2:#1395ae;
+--paper:#eef3f4;
+--muted:#677980;
+--danger:#a42d2d;
+--ok:#176b4a
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--paper);
-  color:var(--ink)
-}
-
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
 header{
-  background:#0b4053;
-  color:#fff;
-  padding:14px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-  position:sticky;
-  top:0;
-  z-index:5
+background:#0b4053;color:#fff;padding:14px 18px;
+display:flex;justify-content:space-between;align-items:center;
+gap:14px;position:sticky;top:0;z-index:5
 }
-
-.brand{
-  font-weight:900;
-  font-size:17px
-}
-
+.brand{font-weight:900;font-size:17px}
 button{
-  border:0;
-  padding:10px 15px;
-  border-radius:999px;
-  font-weight:800;
-  cursor:pointer
+border:0;padding:10px 15px;border-radius:999px;
+font-weight:800;cursor:pointer
 }
-
-header button{
-  background:#fff;
-  color:#0b4053
-}
-
-main{
-  max-width:900px;
-  margin:24px auto;
-  padding:0 16px 40px
-}
-
+header button{background:#fff;color:#0b4053}
+main{max-width:900px;margin:24px auto;padding:0 16px 40px}
 .box,.editor,.card{
-  background:#fff;
-  border-radius:20px;
-  box-shadow:0 8px 28px #00131d0d
+background:#fff;border-radius:20px;
+box-shadow:0 8px 28px #00131d0d
 }
-
-.box{
-  padding:22px
-}
-
-.box h1{
-  margin:0 0 8px
-}
-
-.small{
-  color:var(--muted)
-}
-
+.box{padding:22px}
+.box h1{margin:0 0 8px}
+.small{color:var(--muted)}
 .pill{
-  display:inline-block;
-  background:#dcebed;
-  padding:6px 10px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:800
+display:inline-block;background:#dcebed;padding:6px 10px;
+border-radius:999px;font-size:13px;font-weight:800
 }
-
-.editor{
-  padding:22px;
-  margin-top:16px
+.editor{padding:22px;margin-top:16px}
+.editor h2{margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--muted);line-height:1.5}
+.field{margin:14px 0}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.field input,.field textarea{
+width:100%;border:1px solid #c8d4d8;border-radius:13px;
+padding:12px 13px;font:inherit;color:var(--ink);background:#fff
 }
-
-.editor h2{
-  margin:0 0 6px
-}
-
-.lead{
-  margin:0 0 18px;
-  color:var(--muted);
-  line-height:1.5
-}
-
-.field{
-  margin:14px 0
-}
-
-.field label{
-  display:block;
-  font-weight:800;
-  font-size:14px;
-  margin-bottom:6px
-}
-
-.field input,
-.field textarea{
-  width:100%;
-  border:1px solid #c8d4d8;
-  border-radius:13px;
-  padding:12px 13px;
-  font:inherit;
-  color:var(--ink);
-  background:#fff
-}
-
-.field textarea{
-  min-height:120px;
-  resize:vertical
-}
-
-.form-actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap
-}
-
-.primary{
-  background:var(--sea);
-  color:#fff
-}
-
-.secondary{
-  background:#edf4f5;
-  color:var(--sea)
-}
-
-.danger{
-  background:#fff0f0;
-  color:var(--danger)
-}
-
+.field textarea{min-height:120px;resize:vertical}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary{background:var(--sea);color:#fff}
+.secondary{background:#edf4f5;color:var(--sea)}
+.danger{background:#fff0f0;color:var(--danger)}
 .msg{
-  display:none;
-  border-radius:12px;
-  padding:11px 13px;
-  margin:12px 0;
-  font-size:14px
+display:none;border-radius:12px;padding:11px 13px;
+margin:12px 0;font-size:14px
 }
-
-.msg.show{
-  display:block
+.msg.show{display:block}
+.msg.ok{background:#effaf5;color:var(--ok)}
+.msg.error{background:#fff0f0;color:var(--danger)}
+.list{display:grid;gap:10px;margin-top:18px}
+.item{
+border:1px solid #e2e9eb;border-radius:15px;padding:15px
 }
-
-.msg.ok{
-  background:#effaf5;
-  color:var(--ok)
+.item h3{margin:0 0 5px;font-size:18px}
+.item p{
+margin:0 0 10px;color:var(--muted);
+white-space:pre-line;line-height:1.45
 }
-
-.msg.error{
-  background:#fff0f0;
-  color:var(--danger)
-}
-
-.news-list{
-  display:grid;
-  gap:10px;
-  margin-top:18px
-}
-
-.news-row{
-  border:1px solid #e2e9eb;
-  border-radius:15px;
-  padding:15px
-}
-
-.news-row h3{
-  margin:0 0 5px;
-  font-size:18px
-}
-
-.news-row p{
-  margin:0 0 10px;
-  color:var(--muted);
-  white-space:pre-line;
-  line-height:1.45
-}
-
-.date{
-  font-size:12px;
-  font-weight:800;
-  color:var(--sea);
-  margin-bottom:5px
-}
-
-.row-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap
-}
-
-.row-actions button{
-  padding:8px 12px;
-  font-size:13px
-}
-
+.meta{font-size:12px;font-weight:800;color:var(--sea);margin-bottom:5px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.row-actions button{padding:8px 12px;font-size:13px}
 .grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-  margin-top:16px
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:14px;margin-top:16px
 }
-
-.card{
-  padding:18px
-}
-
-.card h2{
-  margin:0 0 7px;
-  font-size:20px
-}
-
-.card p{
-  color:var(--muted)
-}
-
-.state{
-  font-size:14px;
-  font-weight:800;
-  color:var(--sea)
-}
+.card{padding:18px;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #00131d18}
+.card h2{margin:0 0 7px;font-size:20px}
+.card p{color:var(--muted)}
+.state{font-size:14px;font-weight:800;color:var(--sea)}
+.hidden{display:none!important}
 
 @media(max-width:600px){
-  header{
-    padding:11px 12px
-  }
-
-  .brand{
-    font-size:14px
-  }
-
-  .grid{
-    grid-template-columns:1fr
-  }
-
-  main{
-    margin-top:15px
-  }
-
-  .box,.editor{
-    padding:18px
-  }
-
-  .form-actions{
-    display:grid;
-    grid-template-columns:1fr 1fr
-  }
+header{padding:11px 12px}
+.brand{font-size:14px}
+.grid{grid-template-columns:1fr}
+main{margin-top:15px}
+.box,.editor{padding:18px}
+.form-actions{display:grid;grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -275,98 +100,113 @@ main{
 <body>
 
 <header>
-  <div class="brand">⚓ SMOL ADMINISTRACE</div>
-  <button id="logout">Odhlásit</button>
+<div class="brand">⚓ SMOL ADMINISTRACE</div>
+<button id="logout">Odhlásit</button>
 </header>
 
 <main>
 
 <div class="box">
-  <h1>Administrace</h1>
-  <p id="who" class="small">Ověřuji přihlášení…</p>
-  <span class="pill">Správce webu</span>
+<h1>Administrace</h1>
+<p id="who" class="small">Ověřuji přihlášení…</p>
+<span class="pill">Správce webu</span>
 </div>
 
 <section class="editor" id="newsEditor">
+<h2>Aktuality</h2>
+<p class="lead">Přidej novinku. Po uložení se zobrazí na hlavní stránce.</p>
+<div id="newsMsg" class="msg"></div>
 
-  <h2>Aktuality</h2>
+<form id="newsForm">
+<div class="field">
+<label for="newsTitle">Nadpis</label>
+<input id="newsTitle" maxlength="120" required
+placeholder="Např. Jarní setkání">
+</div>
 
-  <p class="lead">
-    Přidej novinku. Po uložení se zobrazí na hlavní stránce.
-  </p>
+<div class="field">
+<label for="newsText">Text aktuality</label>
+<textarea id="newsText" maxlength="3000" required
+placeholder="Napiš informaci…"></textarea>
+</div>
 
-  <div id="msg" class="msg"></div>
+<div class="form-actions">
+<button class="primary" id="newsSave" type="submit">Přidat
+aktualitu</button>
+<button class="secondary" id="newsCancel" type="button"
+hidden>Zrušit úpravu</button>
+</div>
+</form>
 
-  <form id="newsForm">
+<div id="newsList" class="list">Načítám aktuality…</div>
+</section>
 
-    <div class="field">
-      <label for="title">Nadpis</label>
-      <input
-        id="title"
-        maxlength="120"
-        required
-        placeholder="Např. Jarní setkání"
-      >
-    </div>
+<section class="editor hidden" id="eventsEditor">
+<h2>Akce</h2>
+<p class="lead">Přidej akci, datum, místo a popis.</p>
+<div id="eventsMsg" class="msg"></div>
 
-    <div class="field">
-      <label for="text">Text aktuality</label>
-      <textarea
-        id="text"
-        maxlength="3000"
-        required
-        placeholder="Napiš informaci…"
-      ></textarea>
-    </div>
+<form id="eventsForm">
+<div class="field">
+<label for="eventTitle">Název akce</label>
+<input id="eventTitle" maxlength="120" required
+placeholder="Např. Pálení čarodějnic">
+</div>
 
-    <div class="form-actions">
-      <button class="primary" id="save" type="submit">
-        Přidat aktualitu
-      </button>
+<div class="field">
+<label for="eventDate">Datum</label>
+<input id="eventDate" type="date" required>
+</div>
 
-      <button
-        class="secondary"
-        id="cancel"
-        type="button"
-        hidden
-      >
-        Zrušit úpravu
-      </button>
-    </div>
+<div class="field">
+<label for="eventPlace">Místo</label>
+<input id="eventPlace" maxlength="150" required
+placeholder="Např. Klučenice">
+</div>
 
-  </form>
+<div class="field">
+<label for="eventText">Popis</label>
+<textarea id="eventText" maxlength="3000" required
+placeholder="Popis akce…"></textarea>
+</div>
 
-  <div id="newsList" class="news-list">
-    Načítám aktuality…
-  </div>
+<div class="form-actions">
+<button class="primary" id="eventSave" type="submit">Přidat akci</button>
+<button class="secondary" id="eventCancel" type="button"
+hidden>Zrušit úpravu</button>
+<button class="secondary" id="backToNews" type="button">Zpět na
+Aktuality</button>
+</div>
+</form>
 
+<div id="eventsList" class="list">Načítám akce…</div>
 </section>
 
 <div class="grid">
 
-  <div class="card">
-    <h2>Akce</h2>
-    <p>Termíny, místo a informace.</p>
-    <div class="state">Další krok</div>
-  </div>
+<div class="card" id="cardEvents">
+<h2>Akce</h2>
+<p>Termíny, místo a informace.</p>
+<div class="state">Otevřít správu akcí →</div>
+</div>
 
-  <div class="card">
-    <h2>Fotogalerie</h2>
-    <p>Nahrávání fotek a alb.</p>
-    <div class="state">Připravujeme</div>
-  </div>
+<div class="card" id="cardGallery">
+<h2>Fotogalerie</h2>
+<p>Nahrávání fotek a alb.</p>
+<div class="state">Připravujeme</div>
+</div>
 
-  <div class="card">
-    <h2>Členové</h2>
-    <p>Správa členů.</p>
-    <div class="state">Netlify Identity</div>
-  </div>
+<div class="card" id="cardMembers">
+<h2>Členové</h2>
+<p>Správa členů.</p>
+<div class="state">Netlify Identity</div>
+</div>
 
-  <div class="card">
-    <h2>Kontakty</h2>
-    <p>Kontakty a základní údaje.</p>
-    <div class="state">Připravujeme</div>
-  </div>
+<div class="card" id="cardContacts">
+<h2>Kontakty</h2>
+<p>Kontakty a základní údaje.</p>
+<div class="state">Připravujeme</div>
+</div>
 
 </div>
 
@@ -375,348 +215,339 @@ main{
 <script type="module">
 
 import {
-  getUser,
-  logout
+getUser,
+logout
 } from "https://esm.sh/…0.1";
 
-const API="/.netlify/functions/news";
-
+const NEWS_API="/.netlify/functions/news";
+const EVENTS_API="/.netlify/functions/events";
 const $=s=>document.querySelector(s);
 
-let items=[];
-let editingId=null;
+let newsItems=[];
+let newsEditingId=null;
+let eventItems=[];
+let eventEditingId=null;
 
 const formatDate=new Intl.DateTimeFormat(
-  "cs-CZ",
-  {
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  }
+"cs-CZ",
+{day:"numeric",month:"long",year:"numeric"}
 );
 
-function message(text,type="ok"){
-  const box=$("#msg");
-
-  box.textContent=text;
-  box.className="msg show "+type;
-
-  setTimeout(()=>{
-    box.className="msg";
-  },4000);
+function message(selector,text,type="ok"){
+const box=$(selector);
+box.textContent=text;
+box.className="msg show "+type;
+setTimeout(()=>{box.className="msg";},4000);
 }
 
-function resetForm(){
-
-  editingId=null;
-
-  $("#newsForm").reset();
-
-  $("#save").textContent="Přidat aktualitu";
-
-  $("#cancel").hidden=true;
+function showNews(){
+$("#eventsEditor").classList.add("hidden");
+$("#newsEditor").classList.remove("hidden");
+$("#newsEditor").scrollIntoView({behavior:"smooth"});
 }
 
-function render(){
-
-  const box=$("#newsList");
-
-  box.innerHTML="";
-
-  if(!items.length){
-
-    box.innerHTML=
-      "<p>Zatím nejsou žádné aktuality.</p>";
-
-    return;
-  }
-
-  items.forEach(item=>{
-
-    const row=document.createElement("div");
-
-    row.className="news-row";
-
-    const date=document.createElement("div");
-
-    date.className="date";
-
-    date.textContent=
-      formatDate.format(new Date(item.createdAt));
-
-    const title=document.createElement("h3");
-
-    title.textContent=item.title;
-
-    const text=document.createElement("p");
-
-    text.textContent=item.text;
-
-    const actions=document.createElement("div");
-
-    actions.className="row-actions";
-
-    const edit=document.createElement("button");
-
-    edit.type="button";
-
-    edit.className="secondary";
-
-    edit.textContent="Upravit";
-
-    edit.onclick=()=>{
-
-      editingId=item.id;
-
-      $("#title").value=item.title;
-
-      $("#text").value=item.text;
-
-      $("#save").textContent="Uložit změny";
-
-      $("#cancel").hidden=false;
-
-      $("#newsEditor").scrollIntoView({
-        behavior:"smooth"
-      });
-    };
-
-    const del=document.createElement("button");
-
-    del.type="button";
-
-    del.className="danger";
-
-    del.textContent="Smazat";
-
-    del.onclick=async()=>{
-
-      if(!confirm(
-        "Opravdu chceš aktualitu smazat?"
-      )) return;
-
-      await removeItem(item.id);
-    };
-
-    actions.append(edit,del);
-
-    row.append(
-      date,
-      title,
-      text,
-      actions
-    );
-
-    box.appendChild(row);
-  });
+async function showEvents(){
+$("#newsEditor").classList.add("hidden");
+$("#eventsEditor").classList.remove("hidden");
+$("#eventsEditor").scrollIntoView({behavior:"smooth"});
+try{await loadEvents();}catch(e){message("#eventsMsg",e.message,"error");}
 }
 
-async function loadItems(){
+$("#cardEvents").onclick=showEvents;
+$("#backToNews").onclick=showNews;
 
-  const response=await fetch(
-    API,
-    {
-      cache:"no-store"
-    }
-  );
-
-  if(!response.ok){
-
-    throw new Error(
-      "Aktuality se nepodařilo načíst."
-    );
-  }
-
-  items=await response.json();
-
-  render();
+function resetNewsForm(){
+newsEditingId=null;
+$("#newsForm").reset();
+$("#newsSave").textContent="Přidat aktualitu";
+$("#newsCancel").hidden=true;
 }
 
-async function removeItem(id){
+function renderNews(){
+const box=$("#newsList");
+box.innerHTML="";
 
-  try{
-
-    const response=await fetch(
-      API,
-      {
-        method:"DELETE",
-        headers:{
-          "content-type":"application/json"
-        },
-        body:JSON.stringify({id})
-      }
-    );
-
-    const data=
-      await response.json();
-
-    if(!response.ok){
-
-      throw new Error(
-        data.error ||
-        "Smazání se nepodařilo."
-      );
-    }
-
-    items=data;
-
-    render();
-
-    if(editingId===id){
-      resetForm();
-    }
-
-    message(
-      "Aktualita byla smazána."
-    );
-
-  }catch(error){
-
-    message(
-      error.message,
-      "error"
-    );
-  }
+if(!newsItems.length){
+box.innerHTML="<p>Zatím nejsou žádné aktuality.</p>";
+return;
 }
+
+newsItems.forEach(item=>{
+const row=document.createElement("div");
+row.className="item";
+
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=formatDate.format(new Date(item.createdAt));
+
+const h=document.createElement("h3");
+h.textContent=item.title;
+
+const p=document.createElement("p");
+p.textContent=item.text;
+
+const actions=document.createElement("div");
+actions.className="row-actions";
+
+const edit=document.createElement("button");
+edit.type="button";
+edit.className="secondary";
+edit.textContent="Upravit";
+edit.onclick=()=>{
+newsEditingId=item.id;
+$("#newsTitle").value=item.title;
+$("#newsText").value=item.text;
+$("#newsSave").textContent="Uložit změny";
+$("#newsCancel").hidden=false;
+$("#newsEditor").scrollIntoView({behavior:"smooth"});
+};
+
+const del=document.createElement("button");
+del.type="button";
+del.className="danger";
+del.textContent="Smazat";
+del.onclick=async()=>{
+if(!confirm("Opravdu chceš aktualitu smazat?"))return;
+const response=await fetch(
+NEWS_API,
+{
+method:"DELETE",
+headers:{"content-type":"application/json"},
+body:JSON.stringify({id:item.id})
+}
+);
+const data=await response.json();
+if(!response.ok){
+message("#newsMsg",data.error||"Smazání se nepodařilo.","error");
+return;
+}
+newsItems=data;
+renderNews();
+message("#newsMsg","Aktualita byla smazána.");
+};
+
+actions.append(edit,del);
+row.append(meta,h,p,actions);
+box.appendChild(row);
+});
+}
+
+async function loadNews(){
+const response=await fetch(NEWS_API,{cache:"no-store"});
+if(!response.ok)throw new Error("Aktuality se nepodařilo načíst.");
+newsItems=await response.json();
+renderNews();
+}
+
+$("#newsForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const payload={
+title:$("#newsTitle").value.trim(),
+text:$("#newsText").value.trim()
+};
+
+const method=newsEditingId?"PUT":"POST";
+if(newsEditingId)payload.id=newsEditingId;
+
+$("#newsSave").disabled=true;
 
 try{
+const response=await fetch(
+NEWS_API,
+{
+method,
+headers:{"content-type":"application/json"},
+body:JSON.stringify(payload)
+}
+);
 
-  const user=await getUser();
+const data=await response.json();
 
-  if(!user){
+if(!response.ok)throw new Error(data.error||"Uložení se nepodařilo.");
 
-    location.replace("/login/");
-
-  }else{
-
-    const roles=user.roles || [];
-
-    const email=
-      String(user.email || "")
-      .toLowerCase();
-
-    const allowed=
-      email==="tomk19@seznam.cz" ||
-      roles.includes("admin") ||
-      roles.includes("administrátor");
-
-    if(!allowed){
-
-      document.querySelector("main")
-      .innerHTML=
-      "<div class='box'><h1>Přístup odepřen</h1><p>Tento účet nemá oprávnění správce.</p></div>";
-
-    }else{
-
-      $("#who").textContent=
-        "Přihlášen: "+user.email;
-
-      await loadItems();
-    }
-  }
+newsItems=data;
+renderNews();
+resetNewsForm();
+message("#newsMsg",method==="POST"?"Aktualita byla
+přidána.":"Změny byly uloženy.");
 
 }catch(error){
+message("#newsMsg",error.message,"error");
+}finally{
+$("#newsSave").disabled=false;
+}
+});
 
-  console.error(error);
+$("#newsCancel").onclick=resetNewsForm;
 
-  $("#newsList").innerHTML=
-    "<p>Aktuality se nepodařilo načíst.</p>";
+function resetEventForm(){
+eventEditingId=null;
+$("#eventsForm").reset();
+$("#eventSave").textContent="Přidat akci";
+$("#eventCancel").hidden=true;
 }
 
-$("#newsForm")
-.addEventListener(
-  "submit",
-  async event=>{
+function renderEvents(){
+const box=$("#eventsList");
+box.innerHTML="";
 
-    event.preventDefault();
+if(!eventItems.length){
+box.innerHTML="<p>Zatím nejsou žádné akce.</p>";
+return;
+}
 
-    const payload={
+eventItems.forEach(item=>{
+const row=document.createElement("div");
+row.className="item";
 
-      title:
-        $("#title").value.trim(),
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=
+formatDate.format(new Date(item.date+"T12:00:00"))+
+" • "+item.place;
 
-      text:
-        $("#text").value.trim()
-    };
+const h=document.createElement("h3");
+h.textContent=item.title;
 
-    const method=
-      editingId
-      ? "PUT"
-      : "POST";
+const p=document.createElement("p");
+p.textContent=item.text;
 
-    if(editingId){
+const actions=document.createElement("div");
+actions.className="row-actions";
 
-      payload.id=editingId;
-    }
+const edit=document.createElement("button");
+edit.type="button";
+edit.className="secondary";
+edit.textContent="Upravit";
+edit.onclick=()=>{
+eventEditingId=item.id;
+$("#eventTitle").value=item.title;
+$("#eventDate").value=item.date;
+$("#eventPlace").value=item.place;
+$("#eventText").value=item.text;
+$("#eventSave").textContent="Uložit změny";
+$("#eventCancel").hidden=false;
+$("#eventsEditor").scrollIntoView({behavior:"smooth"});
+};
 
-    $("#save").disabled=true;
+const del=document.createElement("button");
+del.type="button";
+del.className="danger";
+del.textContent="Smazat";
+del.onclick=async()=>{
+if(!confirm("Opravdu chceš akci smazat?"))return;
 
-    try{
-
-      const response=await fetch(
-        API,
-        {
-          method,
-          headers:{
-            "content-type":
-            "application/json"
-          },
-          body:
-            JSON.stringify(payload)
-        }
-      );
-
-      const data=
-        await response.json();
-
-      if(!response.ok){
-
-        throw new Error(
-          data.error ||
-          "Uložení se nepodařilo."
-        );
-      }
-
-      items=data;
-
-      render();
-
-      resetForm();
-
-      message(
-        method==="POST"
-        ? "Aktualita byla přidána."
-        : "Změny byly uloženy."
-      );
-
-    }catch(error){
-
-      message(
-        error.message,
-        "error"
-      );
-
-    }finally{
-
-      $("#save").disabled=false;
-    }
-  }
+const response=await fetch(
+EVENTS_API,
+{
+method:"DELETE",
+headers:{"content-type":"application/json"},
+body:JSON.stringify({id:item.id})
+}
 );
 
-$("#cancel").onclick=resetForm;
+const data=await response.json();
 
-$("#logout")
-.addEventListener(
-  "click",
-  async()=>{
+if(!response.ok){
+message("#eventsMsg",data.error||"Smazání se nepodařilo.","error");
+return;
+}
 
-    try{
-      await logout();
-    }finally{
-      location.replace("/");
-    }
-  }
+eventItems=data;
+renderEvents();
+message("#eventsMsg","Akce byla smazána.");
+};
+
+actions.append(edit,del);
+row.append(meta,h,p,actions);
+box.appendChild(row);
+});
+}
+
+async function loadEvents(){
+const response=await fetch(EVENTS_API,{cache:"no-store"});
+if(!response.ok)throw new Error("Akce se nepodařilo načíst.");
+eventItems=await response.json();
+renderEvents();
+}
+
+$("#eventsForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const payload={
+title:$("#eventTitle").value.trim(),
+date:$("#eventDate").value,
+place:$("#eventPlace").value.trim(),
+text:$("#eventText").value.trim()
+};
+
+const method=eventEditingId?"PUT":"POST";
+if(eventEditingId)payload.id=eventEditingId;
+
+$("#eventSave").disabled=true;
+
+try{
+const response=await fetch(
+EVENTS_API,
+{
+method,
+headers:{"content-type":"application/json"},
+body:JSON.stringify(payload)
+}
 );
+
+const data=await response.json();
+
+if(!response.ok)throw new Error(data.error||"Uložení akce se nepodařilo.");
+
+eventItems=data;
+renderEvents();
+resetEventForm();
+message("#eventsMsg",method==="POST"?"Akce byla přidána.":"Změny
+byly uloženy.");
+
+}catch(error){
+message("#eventsMsg",error.message,"error");
+}finally{
+$("#eventSave").disabled=false;
+}
+});
+
+$("#eventCancel").onclick=resetEventForm;
+
+try{
+const user=await getUser();
+
+if(!user){
+location.replace("/login/");
+}else{
+const roles=user.roles||[];
+const email=String(user.email||"").toLowerCase();
+
+const allowed=
+email==="tomk19@seznam.cz" ||
+roles.includes("admin") ||
+roles.includes("administrátor");
+
+if(!allowed){
+document.querySelector("main").innerHTML=
+"<div class='box'><h1>Přístup odepřen</h1><p>Tento účet nemá
+oprávnění správce.</p></div>";
+}else{
+$("#who").textContent="Přihlášen: "+user.email;
+await loadNews();
+}
+}
+}catch(error){
+console.error(error);
+$("#newsList").innerHTML="<p>Aktuality se nepodařilo načíst.</p>";
+}
+
+$("#logout").addEventListener("click",async()=>{
+try{await logout();}
+finally{location.replace("/");}
+});
 
 </script>
 
