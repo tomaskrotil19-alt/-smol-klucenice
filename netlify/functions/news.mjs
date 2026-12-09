@@ -1,4 +1,4 @@
-mport { getStore } from "@netlify/blobs";
+import { getStore } from "@netlify/blobs";
 import { getUser, verifyRequestOrigin } from "@netlify/identity";
 
 const STORE_NAME = "smol-content";
