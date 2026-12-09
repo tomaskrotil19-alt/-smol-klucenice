@@ -29,7 +29,7 @@ try{
   if(!user){location.replace('/login/');}
   else{
     const roles=user.app_metadata?.roles||[];
-    if(!roles.includes('admin')){document.querySelector('main').innerHTML='<div class="box"><h1>Přístup odepřen</h1><p class="small">Tento účet nemá roli administrátora.</p><p><a href="/">Zpět na web</a></p></div>';}
+    if(!(roles.includes('admin')||roles.includes('administrátor'))){document.querySelector('main').innerHTML='<div class="box"><h1>Přístup odepřen</h1><p class="small">Tento účet nemá roli administrátora.</p><p><a href="/">Zpět na web</a></p></div>';}
     else document.getElementById('who').textContent='Přihlášen: '+user.email;
   }
 }catch(e){location.replace('/login/?authError='+encodeURIComponent(e?.message||'Přihlášení se nepodařilo.'));}
