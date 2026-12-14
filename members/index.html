@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4053">
+<title>Členská sekce | SMOL Klučenice</title>
+<style>
+:root{--ink:#123247;--sea:#0d6f86;--sea2:#1595ad;--navy:#0b4053;--paper:#eef3f4;--muted:#64777f}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900}.actions{display:flex;gap:8px;align-items:center}button,.btn{border:0;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;text-decoration:none}.btn{background:#dcebed;color:var(--ink)}button{background:#fff;color:var(--navy)}
+main{max-width:980px;margin:22px auto;padding:0 16px 42px}.box{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 26px #00131d0d}.box h1{margin:0 0 8px}.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#dfecef;color:var(--ink)}.tabs button.active{background:var(--sea);color:#fff}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:#fff;border-radius:18px;padding:18px;border:1px solid #dfe8eb}.meta{font-size:12px;font-weight:900;color:var(--sea);margin-bottom:7px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--muted);line-height:1.5;white-space:pre-line}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.photo{background:#fff;border-radius:16px;overflow:hidden}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.photo div{padding:10px 12px}.empty{background:#fff;border-radius:16px;padding:18px;color:var(--muted)}
+@media(max-width:650px){header{padding:10px 12px}.brand{font-size:14px}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.actions .btn{display:none}main{margin-top:14px}.box{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">⚓ SMOL · ČLENSKÁ SEKCE</div><div class="actions"><a class="btn" id="adminLink" href="/admin/" hidden>Administrace</a><button id="logout" type="button">Odhlásit</button></div></header>
+<main>
+<section class="box"><h1>Vítej v členské sekci</h1><p id="who" class="muted">Ověřuji přihlášení…</p>
+<div class="tabs"><button class="active" data-panel="news">Aktuality</button><button data-panel="events">Akce</button><button data-panel="gallery">Fotogalerie</button><button data-panel="contact">Kontakty</button></div>
+<div class="panel active" id="panel-news"><div class="grid" id="news"><div class="empty">Načítám…</div></div></div>
+<div class="panel" id="panel-events"><div class="grid" id="events"><div class="empty">Načítám…</div></div></div>
+<div class="panel" id="panel-gallery"><div class="gallery" id="gallery"><div class="empty">Načítám…</div></div></div>
+<div class="panel" id="panel-contact"><div id="contact"><div class="empty">Načítám…</div></div></div>
+</section>
+</main>
+
+<script>
+document.getElementById("logout").addEventListener("click",async()=>{
+  const b=document.getElementById("logout");b.disabled=true;b.textContent="Odhlašuji…";
+  try{await fetch("/.netlify/functions/logout",{method:"POST",headers:{"content-type":"application/json"}});}catch(_){}
+  location.href="/login/?loggedOut=1";
+});
+document.querySelectorAll("[data-panel]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-panel]").forEach(x=>x.classList.toggle("active",x===btn));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  document.getElementById("panel-"+btn.dataset.panel).classList.add("active");
+}));
+</script>
+<script type="module">
+import { hydrateSession, getUser } from "https://esm.sh/@netlify/identity@2.0.1";
+
+const fmt=new Intl.DateTimeFormat("cs-CZ",{day:"numeric",month:"long",year:"numeric"});
+const adminEmail="tomk19@seznam.cz";
+
+try{await Promise.race([hydrateSession(),new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),7000))]);}catch(_){}
+const user=await getUser().catch(()=>null);
+if(!user){location.replace("/login/");}
+else{
+  document.getElementById("who").textContent="Přihlášen: "+(user.email||"člen");
+  const roles=user.roles||user.appMetadata?.roles||[];
+  if(String(user.email||"").toLowerCase()===adminEmail||roles.includes("admin")||roles.includes("administrátor")) document.getElementById("adminLink").hidden=false;
+}
+
+async function data(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error();return r.json();}
+function empty(box,text){box.innerHTML='<div class="empty">'+text+'</div>';}
+
+async function news(){
+  const box=document.getElementById("news");
+  try{const items=await data("/.netlify/functions/news");box.innerHTML="";if(!items.length)return empty(box,"Zatím žádné aktuality.");
+    items.forEach(i=>{const c=document.createElement("article");c.className="card";c.innerHTML='<div class="meta"></div><h3></h3><p></p>';c.querySelector(".meta").textContent=fmt.format(new Date(i.createdAt));c.querySelector("h3").textContent=i.title;c.querySelector("p").textContent=i.text;box.append(c);});
+  }catch(_){empty(box,"Aktuality se nepodařilo načíst.");}
+}
+async function events(){
+  const box=document.getElementById("events");
+  try{const items=await data("/.netlify/functions/events");box.innerHTML="";if(!items.length)return empty(box,"Zatím žádné akce.");
+    items.forEach(i=>{const c=document.createElement("article");c.className="card";c.innerHTML='<div class="meta"></div><h3></h3><p></p>';c.querySelector(".meta").textContent=fmt.format(new Date(i.date+"T12:00:00"))+(i.place?" · "+i.place:"");c.querySelector("h3").textContent=i.title;c.querySelector("p").textContent=i.text;box.append(c);});
+  }catch(_){empty(box,"Akce se nepodařilo načíst.");}
+}
+async function gallery(){
+  const box=document.getElementById("gallery");
+  try{const items=await data("/.netlify/functions/gallery");box.innerHTML="";if(!items.length)return empty(box,"Fotogalerie zatím čeká na fotografie.");
+    items.forEach(i=>{const c=document.createElement("article");c.className="photo";const img=document.createElement("img");img.loading="lazy";img.alt=i.title||"Fotografie";img.src="/.netlify/functions/gallery?id="+encodeURIComponent(i.id);const d=document.createElement("div");d.textContent=i.title||"Fotografie";c.append(img,d);box.append(c);});
+  }catch(_){empty(box,"Fotogalerie se nepodařila načíst.");}
+}
+async function contact(){
+  const box=document.getElementById("contact");
+  try{const s=await data("/.netlify/functions/settings");box.innerHTML="";const values=[["Kontakt",s.contactName],["E-mail",s.contactEmail],["Telefon",s.contactPhone],["Poznámka",s.contactNote]].filter(x=>x[1]);if(!values.length)return empty(box,"Kontakty zatím nejsou vyplněné.");
+    values.forEach(([a,b])=>{const c=document.createElement("div");c.className="card";const h=document.createElement("h3");h.textContent=a;const p=document.createElement("p");p.textContent=b;c.append(h,p);box.append(c);});
+  }catch(_){empty(box,"Kontakty se nepodařilo načíst.");}
+}
+Promise.allSettled([news(),events(),gallery(),contact()]);
+</script>
+</body>
+</html>
