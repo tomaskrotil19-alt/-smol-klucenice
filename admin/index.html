@@ -2,577 +2,202 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4053">
 <title>Administrace | SMOL Klučenice</title>
-
 <style>
-:root{
---ink:#123247;
---sea:#0d6f86;
---sea2:#1395ae;
---paper:#eef3f4;
---muted:#677980;
---danger:#a42d2d;
---ok:#176b4a
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
-header{
-background:#0b4053;color:#fff;padding:14px 18px;
-display:flex;justify-content:space-between;align-items:center;
-gap:14px;position:sticky;top:0;z-index:5
-}
-.brand{font-weight:900;font-size:17px}
-button{
-border:0;padding:10px 15px;border-radius:999px;
-font-weight:800;cursor:pointer
-}
-header button{background:#fff;color:#0b4053}
-main{max-width:900px;margin:24px auto;padding:0 16px 40px}
-.box,.editor,.card{
-background:#fff;border-radius:20px;
-box-shadow:0 8px 28px #00131d0d
-}
-.box{padding:22px}
-.box h1{margin:0 0 8px}
-.small{color:var(--muted)}
-.pill{
-display:inline-block;background:#dcebed;padding:6px 10px;
-border-radius:999px;font-size:13px;font-weight:800
-}
-.editor{padding:22px;margin-top:16px}
-.editor h2{margin:0 0 6px}
-.lead{margin:0 0 18px;color:var(--muted);line-height:1.5}
-.field{margin:14px 0}
-.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
-.field input,.field textarea{
-width:100%;border:1px solid #c8d4d8;border-radius:13px;
-padding:12px 13px;font:inherit;color:var(--ink);background:#fff
-}
-.field textarea{min-height:120px;resize:vertical}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap}
-.primary{background:var(--sea);color:#fff}
-.secondary{background:#edf4f5;color:var(--sea)}
-.danger{background:#fff0f0;color:var(--danger)}
-.msg{
-display:none;border-radius:12px;padding:11px 13px;
-margin:12px 0;font-size:14px
-}
-.msg.show{display:block}
-.msg.ok{background:#effaf5;color:var(--ok)}
-.msg.error{background:#fff0f0;color:var(--danger)}
-.list{display:grid;gap:10px;margin-top:18px}
-.item{
-border:1px solid #e2e9eb;border-radius:15px;padding:15px
-}
-.item h3{margin:0 0 5px;font-size:18px}
-.item p{
-margin:0 0 10px;color:var(--muted);
-white-space:pre-line;line-height:1.45
-}
-.meta{font-size:12px;font-weight:800;color:var(--sea);margin-bottom:5px}
-.row-actions{display:flex;gap:8px;flex-wrap:wrap}
-.row-actions button{padding:8px 12px;font-size:13px}
-.grid{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:14px;margin-top:16px
-}
-.card{padding:18px;cursor:pointer;transition:.15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #00131d18}
-.card h2{margin:0 0 7px;font-size:20px}
-.card p{color:var(--muted)}
-.state{font-size:14px;font-weight:800;color:var(--sea)}
-.hidden{display:none!important}
-
-@media(max-width:600px){
-header{padding:11px 12px}
-.brand{font-size:14px}
-.grid{grid-template-columns:1fr}
-main{margin-top:15px}
-.box,.editor{padding:18px}
-.form-actions{display:grid;grid-template-columns:1fr 1fr}
-}
+:root{--ink:#123247;--sea:#0d6f86;--sea2:#1595ad;--navy:#0b4053;--paper:#eef3f4;--muted:#667981;--danger:#a42d2d;--ok:#176b4a;--line:#d7e3e6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900}.logout{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+main{max-width:980px;margin:22px auto;padding:0 16px 50px}.box,.panel{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 26px #00131d0d}.box h1{margin:0 0 8px}.muted{color:var(--muted)}.pill{display:inline-block;background:#dcebed;padding:6px 10px;border-radius:999px;font-weight:900;font-size:13px}.version{font-size:11px;color:#8a989e;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{border:0;border-radius:999px;padding:10px 14px;background:#dfecef;color:var(--ink);font-weight:800;cursor:pointer}.tabs button.active{background:var(--sea);color:#fff}
+.panel{display:none}.panel.active{display:block}.panel h2{margin:0 0 6px}.lead{margin:0 0 18px;color:var(--muted);line-height:1.5}.field{margin:14px 0}.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #c8d4d8;border-radius:13px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:110px;resize:vertical}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap}button.primary,button.secondary,button.danger,.linkbtn{border:0;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{background:var(--sea);color:#fff}.secondary{background:#edf4f5;color:var(--sea)}.danger{background:#fff0f0;color:var(--danger)}button:disabled{opacity:.55;cursor:wait}
+.msg{display:none;margin:12px 0;padding:11px 13px;border-radius:12px}.msg.show{display:block}.msg.ok{background:#effaf5;color:var(--ok)}.msg.error{background:#fff0f0;color:var(--danger)}
+.list{display:grid;gap:10px;margin-top:18px}.item{border:1px solid #e1eaec;border-radius:16px;padding:15px}.item h3{margin:0 0 5px}.item p{margin:0 0 10px;color:var(--muted);white-space:pre-line;line-height:1.45}.meta{font-size:12px;font-weight:900;color:var(--sea);margin-bottom:5px}.row-actions{display:flex;gap:8px;flex-wrap:wrap}.row-actions button{padding:8px 12px;font-size:13px}
+.gallery-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.photo{border:1px solid #e1eaec;border-radius:16px;overflow:hidden;background:#fff}.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.photo-info{padding:12px}.photo-info strong{display:block;margin-bottom:4px}.photo-info p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.member{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(150px,.7fr) auto;gap:10px;align-items:center;border:1px solid #e1eaec;border-radius:15px;padding:12px}.member-email{font-weight:800;overflow-wrap:anywhere}.member small{display:block;color:var(--muted);margin-top:3px}.member select{width:100%;border:1px solid #c8d4d8;border-radius:10px;padding:9px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{background:#f3f8f9;border-radius:14px;padding:12px;color:var(--muted);font-size:14px;line-height:1.45}
+@media(max-width:700px){header{padding:10px 12px}.brand{font-size:14px}main{margin-top:14px}.box,.panel{padding:18px}.tabs{display:grid;grid-template-columns:1fr 1fr}.form-actions{display:grid;grid-template-columns:1fr 1fr}.gallery-list{grid-template-columns:1fr 1fr}.member{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:420px){.gallery-list{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="brand">⚓ SMOL ADMINISTRACE</div>
-<button id="logout" type="button">Odhlásit</button>
-</header>
-
+<header><div class="brand">⚓ SMOL ADMINISTRACE</div><button class="logout" id="logout" type="button">Odhlásit</button></header>
 <main>
-
-<div class="box">
+<section class="box">
 <h1>Administrace</h1>
-<p id="who" class="small">Ověřuji přihlášení…</p>
-<span class="pill">Správce webu</span><div class="small" style="margin-top:10px;font-size:11px">verze 5.2</div>
-</div>
+<p id="who" class="muted">Ověřuji přihlášení…</p>
+<span class="pill">Správce webu</span>
+<div class="version">verze 6.0 · připraveno pro leden 2027</div>
+</section>
 
-<section class="editor" id="newsEditor">
-<h2>Aktuality</h2>
-<p class="lead">Přidej novinku. Po uložení se zobrazí na hlavní stránce.</p>
-<div id="newsMsg" class="msg"></div>
+<nav class="tabs" aria-label="Administrace">
+<button class="active" data-panel="news">Aktuality</button>
+<button data-panel="events">Akce</button>
+<button data-panel="gallery">Fotogalerie</button>
+<button data-panel="settings">Kontakty</button>
+<button data-panel="members">Členové</button>
+</nav>
 
+<section class="panel active" id="panel-news">
+<h2>Aktuality</h2><p class="lead">Přidávej novinky, které se zobrazí na webu.</p><div id="newsMsg" class="msg"></div>
 <form id="newsForm">
-<div class="field">
-<label for="newsTitle">Nadpis</label>
-<input id="newsTitle" maxlength="120" required
-placeholder="Např. Jarní setkání">
-</div>
-
-<div class="field">
-<label for="newsText">Text aktuality</label>
-<textarea id="newsText" maxlength="3000" required
-placeholder="Napiš informaci…"></textarea>
-</div>
-
-<div class="form-actions">
-<button class="primary" id="newsSave" type="submit">Přidat
-aktualitu</button>
-<button class="secondary" id="newsCancel" type="button"
-hidden>Zrušit úpravu</button>
-</div>
+<div class="field"><label for="newsTitle">Nadpis</label><input id="newsTitle" maxlength="120" required placeholder="Např. Jarní setkání"></div>
+<div class="field"><label for="newsText">Text aktuality</label><textarea id="newsText" maxlength="3000" required placeholder="Napiš informaci…"></textarea></div>
+<div class="form-actions"><button class="primary" id="newsSave" type="submit">Přidat aktualitu</button><button class="secondary" id="newsCancel" type="button" hidden>Zrušit úpravu</button></div>
 </form>
-
-<div id="newsList" class="list">Načítám aktuality…</div>
+<div id="newsList" class="list"><div class="hint">Načítám aktuality…</div></div>
 </section>
 
-<section class="editor hidden" id="eventsEditor">
-<h2>Akce</h2>
-<p class="lead">Přidej akci, datum, místo a popis.</p>
-<div id="eventsMsg" class="msg"></div>
-
+<section class="panel" id="panel-events">
+<h2>Akce</h2><p class="lead">Správa termínů, míst a popisů společných akcí.</p><div id="eventsMsg" class="msg"></div>
 <form id="eventsForm">
-<div class="field">
-<label for="eventTitle">Název akce</label>
-<input id="eventTitle" maxlength="120" required
-placeholder="Např. Pálení čarodějnic">
-</div>
-
-<div class="field">
-<label for="eventDate">Datum</label>
-<input id="eventDate" type="date" required>
-</div>
-
-<div class="field">
-<label for="eventPlace">Místo</label>
-<input id="eventPlace" maxlength="150" required
-placeholder="Např. Klučenice">
-</div>
-
-<div class="field">
-<label for="eventText">Popis</label>
-<textarea id="eventText" maxlength="3000" required
-placeholder="Popis akce…"></textarea>
-</div>
-
-<div class="form-actions">
-<button class="primary" id="eventSave" type="submit">Přidat akci</button>
-<button class="secondary" id="eventCancel" type="button"
-hidden>Zrušit úpravu</button>
-<button class="secondary" id="backToNews" type="button">Zpět na
-Aktuality</button>
-</div>
+<div class="two"><div class="field"><label for="eventTitle">Název akce</label><input id="eventTitle" maxlength="120" required></div><div class="field"><label for="eventDate">Datum</label><input id="eventDate" type="date" required></div></div>
+<div class="field"><label for="eventPlace">Místo</label><input id="eventPlace" maxlength="150" required></div>
+<div class="field"><label for="eventText">Popis</label><textarea id="eventText" maxlength="3000" required></textarea></div>
+<div class="form-actions"><button class="primary" id="eventSave" type="submit">Přidat akci</button><button class="secondary" id="eventCancel" type="button" hidden>Zrušit úpravu</button></div>
 </form>
-
-<div id="eventsList" class="list">Načítám akce…</div>
+<div id="eventsList" class="list"><div class="hint">Načítám akce…</div></div>
 </section>
 
-<div class="grid">
+<section class="panel" id="panel-gallery">
+<h2>Fotogalerie</h2><p class="lead">Nahraj JPG, PNG nebo WebP. Maximální velikost jedné fotografie je 6 MB.</p><div id="galleryMsg" class="msg"></div>
+<form id="galleryForm">
+<div class="field"><label for="galleryFile">Fotografie</label><input id="galleryFile" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+<div class="two"><div class="field"><label for="galleryTitle">Název</label><input id="galleryTitle" maxlength="120" placeholder="Např. Orlík 2026"></div><div class="field"><label for="galleryCaption">Krátký popis</label><input id="galleryCaption" maxlength="500" placeholder="Volitelné"></div></div>
+<div class="form-actions"><button class="primary" id="gallerySave" type="submit">Nahrát fotografii</button></div>
+</form>
+<div id="galleryList" class="gallery-list"><div class="hint">Načítám fotografie…</div></div>
+</section>
 
-<div class="card" id="cardEvents">
-<h2>Akce</h2>
-<p>Termíny, místo a informace.</p>
-<div class="state">Otevřít správu akcí →</div>
-</div>
+<section class="panel" id="panel-settings">
+<h2>Kontakty a základní nastavení</h2><p class="lead">Tyto údaje se propíšou na hlavní stránku i do členské sekce.</p><div id="settingsMsg" class="msg"></div>
+<form id="settingsForm">
+<div class="two"><div class="field"><label for="siteTitle">Název webu</label><input id="siteTitle" maxlength="80" required></div><div class="field"><label for="siteKicker">Krátký nadpis</label><input id="siteKicker" maxlength="80"></div></div>
+<div class="field"><label for="siteTagline">Úvodní text</label><textarea id="siteTagline" maxlength="240"></textarea></div>
+<div class="two"><div class="field"><label for="contactName">Kontaktní osoba</label><input id="contactName" maxlength="120"></div><div class="field"><label for="contactPhone">Telefon</label><input id="contactPhone" maxlength="80"></div></div>
+<div class="field"><label for="contactEmail">E-mail</label><input id="contactEmail" type="email" maxlength="160"></div>
+<div class="field"><label for="contactNote">Poznámka ke kontaktům</label><textarea id="contactNote" maxlength="500"></textarea></div>
+<button class="primary" id="settingsSave" type="submit">Uložit nastavení</button>
+</form>
+</section>
 
-<div class="card" id="cardGallery">
-<h2>Fotogalerie</h2>
-<p>Nahrávání fotek a alb.</p>
-<div class="state">Připravujeme</div>
-</div>
-
-<div class="card" id="cardMembers">
-<h2>Členové</h2>
-<p>Správa členů.</p>
-<div class="state">Netlify Identity</div>
-</div>
-
-<div class="card" id="cardContacts">
-<h2>Kontakty</h2>
-<p>Kontakty a základní údaje.</p>
-<div class="state">Připravujeme</div>
-</div>
-
-</div>
-
+<section class="panel" id="panel-members">
+<h2>Členové</h2><p class="lead">Přehled uživatelů Netlify Identity a jejich rolí.</p><div id="membersMsg" class="msg"></div>
+<div class="hint">Nového uživatele pozvi přes Netlify Identity. Po přijetí pozvánky zde můžeš změnit jeho roli na Člen nebo Administrátor. Změna role se projeví při dalším přihlášení.</div>
+<p><a class="linkbtn secondary" href="https://app.netlify.com/projects/cosmic-bunny-d2c0db/identity" target="_blank" rel="noopener">Otevřít Netlify Identity</a></p>
+<div id="membersList" class="list"><div class="hint">Načítám členy…</div></div>
+</section>
 </main>
 
 <script>
-(function () {
-  const button = document.getElementById("logout");
-  if (!button) return;
-
-  button.addEventListener("click", async function () {
-    button.disabled = true;
-    button.textContent = "Odhlašuji…";
-
-    try {
-      await fetch("/.netlify/functions/logout", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "content-type": "application/json"
-        },
-        cache: "no-store"
-      });
-    } catch (error) {
-      console.error("Logout request failed:", error);
-    } finally {
-      window.location.href = "/login/?loggedOut=1";
-    }
+(function(){
+  const b=document.getElementById("logout");
+  b.addEventListener("click",async()=>{
+    b.disabled=true;b.textContent="Odhlašuji…";
+    try{await fetch("/.netlify/functions/logout",{method:"POST",headers:{"content-type":"application/json"}});}catch(_){}
+    location.href="/login/?loggedOut=1";
   });
+  document.querySelectorAll("[data-panel]").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-panel]").forEach(x=>x.classList.toggle("active",x===btn));
+    document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+    document.getElementById("panel-"+btn.dataset.panel).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
 })();
 </script>
 
 <script type="module">
+import { hydrateSession, getUser } from "https://esm.sh/@netlify/identity@2.0.1";
 
-import { getUser } from "https://esm.sh/@netlify/identity@2.0.1";
-
-const NEWS_API="/.netlify/functions/news";
-const EVENTS_API="/.netlify/functions/events";
 const $=s=>document.querySelector(s);
+const adminEmail="tomk19@seznam.cz";
+const fmt=new Intl.DateTimeFormat("cs-CZ",{day:"numeric",month:"long",year:"numeric"});
+let newsItems=[],newsEditingId=null,eventItems=[],eventEditingId=null,galleryItems=[];
 
+function msg(selector,text,type="ok"){const box=$(selector);box.textContent=text;box.className="msg show "+type;setTimeout(()=>{box.className="msg";},4500);}
+async function json(url,options={}){const r=await fetch(url,{cache:"no-store",...options});let data=null;try{data=await r.json();}catch(_){}if(!r.ok)throw new Error(data?.error||"Operace se nepodařila.");return data;}
+function adminAllowed(user){const roles=user?.roles||user?.appMetadata?.roles||[];const email=String(user?.email||"").toLowerCase();return email===adminEmail||roles.includes("admin")||roles.includes("administrátor");}
 
-let newsItems=[];
-let newsEditingId=null;
-let eventItems=[];
-let eventEditingId=null;
+try{await Promise.race([hydrateSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error("timeout")),7000))]);}catch(_){}
+const user=await getUser().catch(()=>null);
+if(!user){location.replace("/login/");}
+else if(!adminAllowed(user)){location.replace("/members/");}
+else{$("#who").textContent="Přihlášen: "+user.email;loadAll();}
 
-const formatDate=new Intl.DateTimeFormat(
-"cs-CZ",
-{day:"numeric",month:"long",year:"numeric"}
-);
+function loadAll(){Promise.allSettled([loadNews(),loadEvents(),loadGallery(),loadSettings(),loadMembers()]);}
 
-function message(selector,text,type="ok"){
-const box=$(selector);
-box.textContent=text;
-box.className="msg show "+type;
-setTimeout(()=>{box.className="msg";},4000);
-}
-
-function showNews(){
-$("#eventsEditor").classList.add("hidden");
-$("#newsEditor").classList.remove("hidden");
-$("#newsEditor").scrollIntoView({behavior:"smooth"});
-}
-
-async function showEvents(){
-$("#newsEditor").classList.add("hidden");
-$("#eventsEditor").classList.remove("hidden");
-$("#eventsEditor").scrollIntoView({behavior:"smooth"});
-try{await loadEvents();}catch(e){message("#eventsMsg",e.message,"error");}
-}
-
-$("#cardEvents").onclick=showEvents;
-$("#backToNews").onclick=showNews;
-
-function resetNewsForm(){
-newsEditingId=null;
-$("#newsForm").reset();
-$("#newsSave").textContent="Přidat aktualitu";
-$("#newsCancel").hidden=true;
-}
-
+/* Aktuality */
+function resetNews(){newsEditingId=null;$("#newsForm").reset();$("#newsSave").textContent="Přidat aktualitu";$("#newsCancel").hidden=true;}
 function renderNews(){
-const box=$("#newsList");
-box.innerHTML="";
-
-if(!newsItems.length){
-box.innerHTML="<p>Zatím nejsou žádné aktuality.</p>";
-return;
+  const box=$("#newsList");box.innerHTML="";
+  if(!newsItems.length){box.innerHTML='<div class="hint">Zatím nejsou žádné aktuality.</div>';return;}
+  newsItems.forEach(item=>{
+    const row=document.createElement("article");row.className="item";
+    const meta=document.createElement("div");meta.className="meta";meta.textContent=fmt.format(new Date(item.createdAt));
+    const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.text;
+    const actions=document.createElement("div");actions.className="row-actions";
+    const edit=document.createElement("button");edit.className="secondary";edit.type="button";edit.textContent="Upravit";edit.onclick=()=>{newsEditingId=item.id;$("#newsTitle").value=item.title;$("#newsText").value=item.text;$("#newsSave").textContent="Uložit změny";$("#newsCancel").hidden=false;window.scrollTo({top:0,behavior:"smooth"});};
+    const del=document.createElement("button");del.className="danger";del.type="button";del.textContent="Smazat";del.onclick=async()=>{if(!confirm("Opravdu smazat aktualitu?"))return;try{newsItems=await json("/.netlify/functions/news",{method:"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify({id:item.id})});renderNews();msg("#newsMsg","Aktualita byla smazána.");}catch(e){msg("#newsMsg",e.message,"error");}};
+    actions.append(edit,del);row.append(meta,h,p,actions);box.append(row);
+  });
 }
+async function loadNews(){try{newsItems=await json("/.netlify/functions/news");renderNews();}catch(e){$("#newsList").innerHTML='<div class="hint">Aktuality se nepodařilo načíst.</div>';}}
+$("#newsForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("#newsSave");button.disabled=true;const payload={title:$("#newsTitle").value.trim(),text:$("#newsText").value.trim()};const method=newsEditingId?"PUT":"POST";if(newsEditingId)payload.id=newsEditingId;try{newsItems=await json("/.netlify/functions/news",{method,headers:{"content-type":"application/json"},body:JSON.stringify(payload)});renderNews();resetNews();msg("#newsMsg",method==="POST"?"Aktualita byla přidána.":"Změny byly uloženy.");}catch(err){msg("#newsMsg",err.message,"error");}finally{button.disabled=false;}});
+$("#newsCancel").onclick=resetNews;
 
-newsItems.forEach(item=>{
-const row=document.createElement("div");
-row.className="item";
-
-const meta=document.createElement("div");
-meta.className="meta";
-meta.textContent=formatDate.format(new Date(item.createdAt));
-
-const h=document.createElement("h3");
-h.textContent=item.title;
-
-const p=document.createElement("p");
-p.textContent=item.text;
-
-const actions=document.createElement("div");
-actions.className="row-actions";
-
-const edit=document.createElement("button");
-edit.type="button";
-edit.className="secondary";
-edit.textContent="Upravit";
-edit.onclick=()=>{
-newsEditingId=item.id;
-$("#newsTitle").value=item.title;
-$("#newsText").value=item.text;
-$("#newsSave").textContent="Uložit změny";
-$("#newsCancel").hidden=false;
-$("#newsEditor").scrollIntoView({behavior:"smooth"});
-};
-
-const del=document.createElement("button");
-del.type="button";
-del.className="danger";
-del.textContent="Smazat";
-del.onclick=async()=>{
-if(!confirm("Opravdu chceš aktualitu smazat?"))return;
-const response=await fetch(
-NEWS_API,
-{
-method:"DELETE",
-headers:{"content-type":"application/json"},
-body:JSON.stringify({id:item.id})
-}
-);
-const data=await response.json();
-if(!response.ok){
-message("#newsMsg",data.error||"Smazání se nepodařilo.","error");
-return;
-}
-newsItems=data;
-renderNews();
-message("#newsMsg","Aktualita byla smazána.");
-};
-
-actions.append(edit,del);
-row.append(meta,h,p,actions);
-box.appendChild(row);
-});
-}
-
-async function loadNews(){
-const response=await fetch(NEWS_API,{cache:"no-store"});
-if(!response.ok)throw new Error("Aktuality se nepodařilo načíst.");
-newsItems=await response.json();
-renderNews();
-}
-
-$("#newsForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const payload={
-title:$("#newsTitle").value.trim(),
-text:$("#newsText").value.trim()
-};
-
-const method=newsEditingId?"PUT":"POST";
-if(newsEditingId)payload.id=newsEditingId;
-
-$("#newsSave").disabled=true;
-
-try{
-const response=await fetch(
-NEWS_API,
-{
-method,
-headers:{"content-type":"application/json"},
-body:JSON.stringify(payload)
-}
-);
-
-const data=await response.json();
-
-if(!response.ok)throw new Error(data.error||"Uložení se nepodařilo.");
-
-newsItems=data;
-renderNews();
-resetNewsForm();
-message("#newsMsg",method==="POST"?"Aktualita byla přidána.":"Změny byly uloženy.");
-
-}catch(error){
-message("#newsMsg",error.message,"error");
-}finally{
-$("#newsSave").disabled=false;
-}
-});
-
-$("#newsCancel").onclick=resetNewsForm;
-
-function resetEventForm(){
-eventEditingId=null;
-$("#eventsForm").reset();
-$("#eventSave").textContent="Přidat akci";
-$("#eventCancel").hidden=true;
-}
-
+/* Akce */
+function resetEvent(){eventEditingId=null;$("#eventsForm").reset();$("#eventSave").textContent="Přidat akci";$("#eventCancel").hidden=true;}
 function renderEvents(){
-const box=$("#eventsList");
-box.innerHTML="";
-
-if(!eventItems.length){
-box.innerHTML="<p>Zatím nejsou žádné akce.</p>";
-return;
+  const box=$("#eventsList");box.innerHTML="";
+  if(!eventItems.length){box.innerHTML='<div class="hint">Zatím nejsou žádné akce.</div>';return;}
+  eventItems.forEach(item=>{
+    const row=document.createElement("article");row.className="item";const meta=document.createElement("div");meta.className="meta";meta.textContent=fmt.format(new Date(item.date+"T12:00:00"))+(item.place?" · "+item.place:"");
+    const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.text;const actions=document.createElement("div");actions.className="row-actions";
+    const edit=document.createElement("button");edit.className="secondary";edit.type="button";edit.textContent="Upravit";edit.onclick=()=>{eventEditingId=item.id;$("#eventTitle").value=item.title;$("#eventDate").value=item.date;$("#eventPlace").value=item.place;$("#eventText").value=item.text;$("#eventSave").textContent="Uložit změny";$("#eventCancel").hidden=false;window.scrollTo({top:0,behavior:"smooth"});};
+    const del=document.createElement("button");del.className="danger";del.type="button";del.textContent="Smazat";del.onclick=async()=>{if(!confirm("Opravdu smazat akci?"))return;try{eventItems=await json("/.netlify/functions/events",{method:"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify({id:item.id})});renderEvents();msg("#eventsMsg","Akce byla smazána.");}catch(e){msg("#eventsMsg",e.message,"error");}};
+    actions.append(edit,del);row.append(meta,h,p,actions);box.append(row);
+  });
 }
+async function loadEvents(){try{eventItems=await json("/.netlify/functions/events");renderEvents();}catch(_){$("#eventsList").innerHTML='<div class="hint">Akce se nepodařilo načíst.</div>';}}
+$("#eventsForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("#eventSave");b.disabled=true;const payload={title:$("#eventTitle").value.trim(),date:$("#eventDate").value,place:$("#eventPlace").value.trim(),text:$("#eventText").value.trim()};const method=eventEditingId?"PUT":"POST";if(eventEditingId)payload.id=eventEditingId;try{eventItems=await json("/.netlify/functions/events",{method,headers:{"content-type":"application/json"},body:JSON.stringify(payload)});renderEvents();resetEvent();msg("#eventsMsg",method==="POST"?"Akce byla přidána.":"Změny byly uloženy.");}catch(err){msg("#eventsMsg",err.message,"error");}finally{b.disabled=false;}});
+$("#eventCancel").onclick=resetEvent;
 
-eventItems.forEach(item=>{
-const row=document.createElement("div");
-row.className="item";
-
-const meta=document.createElement("div");
-meta.className="meta";
-meta.textContent=
-formatDate.format(new Date(item.date+"T12:00:00"))+
-" • "+item.place;
-
-const h=document.createElement("h3");
-h.textContent=item.title;
-
-const p=document.createElement("p");
-p.textContent=item.text;
-
-const actions=document.createElement("div");
-actions.className="row-actions";
-
-const edit=document.createElement("button");
-edit.type="button";
-edit.className="secondary";
-edit.textContent="Upravit";
-edit.onclick=()=>{
-eventEditingId=item.id;
-$("#eventTitle").value=item.title;
-$("#eventDate").value=item.date;
-$("#eventPlace").value=item.place;
-$("#eventText").value=item.text;
-$("#eventSave").textContent="Uložit změny";
-$("#eventCancel").hidden=false;
-$("#eventsEditor").scrollIntoView({behavior:"smooth"});
-};
-
-const del=document.createElement("button");
-del.type="button";
-del.className="danger";
-del.textContent="Smazat";
-del.onclick=async()=>{
-if(!confirm("Opravdu chceš akci smazat?"))return;
-
-const response=await fetch(
-EVENTS_API,
-{
-method:"DELETE",
-headers:{"content-type":"application/json"},
-body:JSON.stringify({id:item.id})
+/* Galerie */
+function renderGallery(){
+  const box=$("#galleryList");box.innerHTML="";
+  if(!galleryItems.length){box.innerHTML='<div class="hint">Zatím nejsou žádné fotografie.</div>';return;}
+  galleryItems.forEach(item=>{
+    const card=document.createElement("article");card.className="photo";const img=document.createElement("img");img.loading="lazy";img.alt=item.title||"Fotografie";img.src="/.netlify/functions/gallery?id="+encodeURIComponent(item.id);
+    const info=document.createElement("div");info.className="photo-info";const strong=document.createElement("strong");strong.textContent=item.title||"Fotografie";info.append(strong);
+    if(item.caption){const p=document.createElement("p");p.textContent=item.caption;info.append(p);}
+    const del=document.createElement("button");del.className="danger";del.type="button";del.textContent="Smazat";del.onclick=async()=>{if(!confirm("Opravdu smazat fotografii?"))return;try{galleryItems=await json("/.netlify/functions/gallery",{method:"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify({id:item.id})});renderGallery();msg("#galleryMsg","Fotografie byla smazána.");}catch(e){msg("#galleryMsg",e.message,"error");}};
+    info.append(del);card.append(img,info);box.append(card);
+  });
 }
-);
+async function loadGallery(){try{galleryItems=await json("/.netlify/functions/gallery");renderGallery();}catch(_){$("#galleryList").innerHTML='<div class="hint">Fotogalerii se nepodařilo načíst.</div>';}}
+$("#galleryForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("#gallerySave");b.disabled=true;const form=new FormData();form.append("file",$("#galleryFile").files[0]);form.append("title",$("#galleryTitle").value.trim());form.append("caption",$("#galleryCaption").value.trim());try{galleryItems=await json("/.netlify/functions/gallery",{method:"POST",body:form});$("#galleryForm").reset();renderGallery();msg("#galleryMsg","Fotografie byla nahrána.");}catch(err){msg("#galleryMsg",err.message,"error");}finally{b.disabled=false;}});
 
-const data=await response.json();
+/* Nastavení */
+async function loadSettings(){try{const s=await json("/.netlify/functions/settings");$("#siteTitle").value=s.siteTitle||"";$("#siteKicker").value=s.kicker||"";$("#siteTagline").value=s.tagline||"";$("#contactName").value=s.contactName||"";$("#contactEmail").value=s.contactEmail||"";$("#contactPhone").value=s.contactPhone||"";$("#contactNote").value=s.contactNote||"";}catch(e){msg("#settingsMsg","Nastavení se nepodařilo načíst.","error");}}
+$("#settingsForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("#settingsSave");b.disabled=true;const payload={siteTitle:$("#siteTitle").value.trim(),kicker:$("#siteKicker").value.trim(),tagline:$("#siteTagline").value.trim(),contactName:$("#contactName").value.trim(),contactEmail:$("#contactEmail").value.trim(),contactPhone:$("#contactPhone").value.trim(),contactNote:$("#contactNote").value.trim()};try{await json("/.netlify/functions/settings",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});msg("#settingsMsg","Nastavení bylo uloženo.");}catch(err){msg("#settingsMsg",err.message,"error");}finally{b.disabled=false;}});
 
-if(!response.ok){
-message("#eventsMsg",data.error||"Smazání se nepodařilo.","error");
-return;
+/* Členové */
+async function loadMembers(){
+  const box=$("#membersList");
+  try{
+    const users=await json("/.netlify/functions/members");box.innerHTML="";
+    if(!users.length){box.innerHTML='<div class="hint">Zatím nejsou žádní členové.</div>';return;}
+    users.forEach(u=>{
+      const row=document.createElement("div");row.className="member";
+      const info=document.createElement("div");const email=document.createElement("div");email.className="member-email";email.textContent=u.email||"Bez e-mailu";const small=document.createElement("small");small.textContent=u.name||"Uživatel Netlify Identity";info.append(email,small);
+      const select=document.createElement("select");const isAdmin=(u.roles||[]).includes("admin")||(u.roles||[]).includes("administrátor");select.innerHTML='<option value="member">Člen</option><option value="admin">Administrátor</option>';select.value=isAdmin?"admin":"member";
+      const save=document.createElement("button");save.className="secondary";save.type="button";save.textContent="Uložit roli";save.onclick=async()=>{save.disabled=true;try{await json("/.netlify/functions/members",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({id:u.id,role:select.value})});msg("#membersMsg","Role byla uložena.");await loadMembers();}catch(err){msg("#membersMsg",err.message,"error");}finally{save.disabled=false;}};
+      row.append(info,select,save);box.append(row);
+    });
+  }catch(e){box.innerHTML='<div class="hint">Seznam členů se nepodařilo načíst.</div>';msg("#membersMsg",e.message,"error");}
 }
-
-eventItems=data;
-renderEvents();
-message("#eventsMsg","Akce byla smazána.");
-};
-
-actions.append(edit,del);
-row.append(meta,h,p,actions);
-box.appendChild(row);
-});
-}
-
-async function loadEvents(){
-const response=await fetch(EVENTS_API,{cache:"no-store"});
-if(!response.ok)throw new Error("Akce se nepodařilo načíst.");
-eventItems=await response.json();
-renderEvents();
-}
-
-$("#eventsForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const payload={
-title:$("#eventTitle").value.trim(),
-date:$("#eventDate").value,
-place:$("#eventPlace").value.trim(),
-text:$("#eventText").value.trim()
-};
-
-const method=eventEditingId?"PUT":"POST";
-if(eventEditingId)payload.id=eventEditingId;
-
-$("#eventSave").disabled=true;
-
-try{
-const response=await fetch(
-EVENTS_API,
-{
-method,
-headers:{"content-type":"application/json"},
-body:JSON.stringify(payload)
-}
-);
-
-const data=await response.json();
-
-if(!response.ok)throw new Error(data.error||"Uložení akce se nepodařilo.");
-
-eventItems=data;
-renderEvents();
-resetEventForm();
-
-message("#eventsMsg",method==="POST"?"Akce byla přidána.":"Změny byly uloženy.");
-}catch(error){
-message("#eventsMsg",error.message,"error");
-}finally{
-$("#eventSave").disabled=false;
-}
-});
-
-$("#eventCancel").onclick=resetEventForm;
-
-try{
-const user=await Promise.race([
-  getUser(),
-  new Promise((_, reject) =>
-    setTimeout(() => reject(new Error("Ověření přihlášení trvá příliš dlouho.")), 8000)
-  )
-]);
-
-if(!user){
-location.replace("/login/");
-}else{
-const roles=user.roles||[];
-const email=String(user.email||"").toLowerCase();
-
-const allowed=
-email==="tomk19@seznam.cz" ||
-roles.includes("admin") ||
-roles.includes("administrátor");
-
-if(!allowed){
-document.querySelector("main").innerHTML=
-"<div class='box'><h1>Přístup odepřen</h1><p>Tento účet nemá oprávnění správce.</p></div>";
-}else{
-$("#who").textContent="Přihlášen: "+user.email;
-await loadNews();
-}
-}
-}catch(error){
-console.error(error);
-$("#who").textContent="Přihlášení se nepodařilo ověřit.";
-$("#newsList").innerHTML="<p>Aktuality se nepodařilo načíst. Zkus obnovit stránku nebo se odhlásit a přihlásit znovu.</p>";
-}
-
 </script>
-
 </body>
 </html>
