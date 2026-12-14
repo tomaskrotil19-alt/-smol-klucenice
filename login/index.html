@@ -69,7 +69,7 @@ button,.btnlink{width:100%;min-height:50px;border:0;border-radius:999px;backgrou
 </div>
 
 <script type="module">
-import { login, requestPasswordRecovery, handleAuthCallback, updateUser, getUser, acceptInvite } from 'https://esm.sh/@netlify/identity@2.0.1';
+import { login, logout, requestPasswordRecovery, handleAuthCallback, updateUser, getUser, acceptInvite } from 'https://esm.sh/@netlify/identity@2.0.1';
 
 const $=s=>document.querySelector(s);
 const panels=['loginPanel','forgotPanel','resetPanel','invitePanel'];
@@ -81,7 +81,15 @@ function friendly(err){const raw=String(err?.message||err||'Nastala chyba.');if(
 
 const params=new URLSearchParams(location.search);
 const authError=params.get('authError');
+const loggedOut=params.get('loggedOut')==='1';
+
 if(authError) message(authError,'error');
+
+if(loggedOut){
+  try{ await logout(); }catch(_){}
+  history.replaceState({},'',location.pathname);
+  message('Byl jste odhlášen.','ok');
+}
 
 try{
   if(/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/.test(location.hash)){
@@ -94,7 +102,7 @@ try{
 const mode=new URLSearchParams(location.search).get('mode');
 if(mode==='reset') showPanel('resetPanel');
 if(mode==='invite') showPanel('invitePanel');
-if(!mode){try{const user=await getUser();if(user) location.replace('/admin/');}catch(_){} }
+if(!mode && !loggedOut){try{const user=await getUser();if(user) location.replace('/admin/');}catch(_){} }
 
 $('#forgotBtn').onclick=()=>{ $('#forgotEmail').value=$('#email').value; showPanel('forgotPanel'); };
 $('#backLogin').onclick=()=>showPanel('loginPanel');
