@@ -4,538 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b4053">
+<meta name="description" content="SMOL Klučenice – komunita u vody, společné akce a vzpomínky.">
 <title>SMOL Klučenice</title>
-
 <style>
-:root{
-  --ink:#123247;
-  --sea:#0d6f86;
-  --sea2:#1395ae;
-  --paper:#f4f7f8;
-  --muted:#61747c
-}
-
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--paper);
-  color:var(--ink);
-  overflow-x:hidden
-}
-
-.topbar{
-  height:74px;
-  padding:10px clamp(16px,5vw,56px);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  background:rgba(255,255,255,.97)
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:900
-}
-
-.brand svg{
-  width:38px;
-  height:38px
-}
-
-.brand span{
-  font-size:clamp(18px,3vw,26px);
-  white-space:nowrap
-}
-
-.top-login,.cta{
-  text-decoration:none;
-  background:var(--sea);
-  color:#fff;
-  font-weight:800;
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:44px;
-  padding:10px 18px
-}
-
-.hero{
-  min-height:calc(100svh - 74px);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(4,26,38,.06) 20%,
-      rgba(4,26,38,.58) 100%
-    ),
-    url('/hero.png') center 46%/cover no-repeat;
-
-  display:flex;
-  align-items:flex-end;
-  padding:clamp(16px,5vw,56px)
-}
-
-.hero-card{
-  width:min(590px,100%);
-  color:#fff;
-  background:rgba(6,47,63,.93);
-  border-radius:28px;
-  padding:clamp(22px,5vw,38px);
-  box-shadow:0 22px 60px #00182159
-}
-
-.kicker{
-  font-size:13px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  margin-bottom:12px
-}
-
-h1{
-  font-size:clamp(42px,8vw,72px);
-  line-height:.98;
-  margin:0 0 16px
-}
-
-.hero-card p{
-  font-size:clamp(17px,2.4vw,22px);
-  line-height:1.45;
-  margin:0 0 24px
-}
-
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap
-}
-
-.cta{
-  background:var(--sea2);
-  min-width:145px
-}
-
-.cta.alt{
-  background:transparent;
-  border:1px solid #ffffff88
-}
-
-.section{
-  max-width:1040px;
-  margin:auto;
-  padding:44px 20px
-}
-
-.section h2{
-  margin:0 0 8px;
-  font-size:32px
-}
-
-.section-lead{
-  margin:0 0 24px;
-  color:var(--muted);
-  font-size:17px
-}
-
-.news-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px
-}
-
-.news-card{
-  background:#fff;
-  border-radius:20px;
-  padding:21px;
-  box-shadow:0 8px 26px #00131d0d
-}
-
-.news-date{
-  font-size:13px;
-  font-weight:800;
-  color:var(--sea);
-  margin-bottom:8px
-}
-
-.news-card h3{
-  margin:0 0 9px;
-  font-size:21px
-}
-
-.news-card p{
-  margin:0;
-  color:var(--muted);
-  line-height:1.55;
-  white-space:pre-line
-}
-
-.empty{
-  background:#fff;
-  border-radius:18px;
-  padding:20px;
-  color:var(--muted)
-}
-
-.contact p{
-  color:var(--muted);
-  font-size:17px
-}
-
-@media(max-width:800px){
-  .news-grid{
-    grid-template-columns:1fr 1fr
-  }
-}
-
-@media(max-width:620px){
-
-  .topbar{
-    height:68px;
-    padding:8px 14px
-  }
-
-  .brand{
-    gap:7px
-  }
-
-  .brand svg{
-    width:32px;
-    height:32px
-  }
-
-  .brand span{
-    font-size:18px
-  }
-
-  .top-login{
-    font-size:14px;
-    padding:9px 14px
-  }
-
-  .hero{
-    min-height:calc(100svh - 68px);
-    padding:14px;
-    background-position:58% center
-  }
-
-  .hero-card{
-    padding:21px 18px;
-    border-radius:22px
-  }
-
-  h1{
-    font-size:44px
-  }
-
-  .hero-card p{
-    font-size:17px
-  }
-
-  .actions{
-    display:grid;
-    grid-template-columns:1fr 1fr
-  }
-
-  .section{
-    padding:34px 18px
-  }
-
-  .news-grid{
-    grid-template-columns:1fr
-  }
-}
+:root{--ink:#123247;--sea:#0d6f86;--sea2:#1595ad;--navy:#0b4053;--paper:#f3f6f7;--muted:#60747d;--line:#dce6e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit}.topbar{position:sticky;top:0;z-index:20;height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px clamp(15px,4vw,48px);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 18px #00131d12}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none}.brand svg{width:36px;height:36px}.brand span{font-size:clamp(17px,2.4vw,24px);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:18px}.nav a{text-decoration:none;font-weight:700;font-size:14px}.login{background:var(--sea);color:#fff;padding:11px 17px;border-radius:999px}
+.hero{min-height:calc(88svh - 72px);display:flex;align-items:flex-end;padding:clamp(16px,5vw,56px);background:linear-gradient(180deg,rgba(0,20,30,.08),rgba(0,20,30,.58)),url('/hero.png') center 48%/cover no-repeat}
+.hero-card{width:min(650px,100%);padding:clamp(23px,5vw,40px);border-radius:28px;background:rgba(7,53,70,.93);color:#fff;box-shadow:0 24px 70px #0018205c}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:900;color:#8ee3ef}.hero h1{font-size:clamp(44px,8vw,78px);line-height:.95;margin:10px 0 16px}.hero p{font-size:clamp(17px,2.5vw,23px);line-height:1.5;margin:0 0 24px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--sea2);color:#fff;text-decoration:none;font-weight:900}.btn.alt{background:transparent;border:1px solid #ffffff99}
+.section{max-width:1080px;margin:auto;padding:52px 20px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.section h2{font-size:clamp(30px,5vw,42px);margin:0 0 6px}.lead{margin:0;color:var(--muted);font-size:17px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border-radius:20px;padding:21px;box-shadow:0 8px 26px #00131d0d;border:1px solid #fff}.card .meta{font-size:13px;font-weight:900;color:var(--sea);margin-bottom:8px}.card h3{margin:0 0 9px;font-size:21px}.card p{margin:0;color:var(--muted);line-height:1.55;white-space:pre-line}
+.events .card{position:relative;padding-left:28px}.events .card:before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:5px;border-radius:8px;background:var(--sea2)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.photo{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px #00131d0d}.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.photo-info{padding:13px}.photo-info strong{display:block;margin-bottom:4px}.photo-info p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.contact-card{background:linear-gradient(135deg,#0b4053,#0d6f86);color:#fff;border-radius:26px;padding:clamp(24px,5vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:26px}.contact-card h2{color:#fff}.contact-card .lead{color:#d8edf2}.contact-details{display:grid;gap:10px;align-content:center}.contact-row{background:#ffffff14;border:1px solid #ffffff2b;border-radius:15px;padding:13px 15px}.contact-row small{display:block;color:#bfe4eb;margin-bottom:4px}.contact-row a{text-decoration:none;font-weight:800}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd9dd;border-radius:18px;padding:22px;color:var(--muted)}
+footer{padding:28px 20px 40px;text-align:center;color:#71838a;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(3,1fr)}.nav a:not(.login){display:none}.contact-card{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{height:66px;padding:8px 13px}.brand svg{width:31px;height:31px}.brand span{font-size:17px}.login{font-size:13px;padding:9px 13px}.hero{min-height:calc(82svh - 66px);padding:14px;background-position:58% center}.hero-card{padding:22px 18px;border-radius:22px}.hero h1{font-size:45px}.actions{display:grid;grid-template-columns:1fr 1fr}.section{padding:38px 16px}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.contact-card{padding:22px 18px}}
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
-
-<div class="brand">
-
-<svg viewBox="0 0 64 64">
-
-<path fill="#1595ad"
-d="M29 5h6v9.2c5.8 1.4 10 6.6 10 12.8 0 1.7-.3 3.3-.9 4.8h-6.7a7.1 7.1 0 1 0-10.8 0h-6.7A13 13 0 0 1 29 14.2V5Z"/>
-
-<path fill="#123247"
-d="M11 30h16v6H17c1.7 9 6.6 14.4 12 16.3V34h6v18.3C40.4 50.4 45.3 45 47 36H37v-6h16c0 16.2-8.2 27.1-21 29-12.8-1.9-21-12.8-21-29Z"/>
-
-<circle
-cx="32"
-cy="8"
-r="5"
-fill="#123247"
-/>
-
-</svg>
-
-<span>SMOL KLUČENICE</span>
-
-</div>
-
-<a
-class="top-login"
-href="/login/"
->
-Vstup pro členy
+<a class="brand" href="/">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1595ad" d="M29 5h6v9.2c5.8 1.4 10 6.6 10 12.8 0 1.7-.3 3.3-.9 4.8h-6.7a7.1 7.1 0 1 0-10.8 0h-6.7A13 13 0 0 1 29 14.2V5Z"/><path fill="#123247" d="M11 30h16v6H17c1.7 9 6.6 14.4 12 16.3V34h6v18.3C40.4 50.4 45.3 45 47 36H37v-6h16c0 16.2-8.2 27.1-21 29-12.8-1.9-21-12.8-21-29Z"/><circle cx="32" cy="8" r="5" fill="#123247"/></svg>
+<span id="brandName">SMOL KLUČENICE</span>
 </a>
-
+<nav class="nav"><a href="#aktuality">Aktuality</a><a href="#akce">Akce</a><a href="#fotogalerie">Fotogalerie</a><a href="#kontakt">Kontakty</a><a class="login" href="/login/">Vstup pro členy</a></nav>
 </header>
 
-
 <main>
-
 <section class="hero">
-
 <div class="hero-card">
-
-<div class="kicker">
-Komunita u vody
+<div class="kicker" id="heroKicker">Komunita u vody</div>
+<h1 id="heroTitle">SMOL<br>Klučenice</h1>
+<p id="heroTagline">Parta, společné akce a vzpomínky na jednom místě.</p>
+<div class="actions"><a class="btn" href="/login/">Přihlásit se</a><a class="btn alt" href="#aktuality">Co je nového</a></div>
 </div>
-
-<h1>
-SMOL<br>
-Klučenice
-</h1>
-
-<p>
-Parta, společné akce a vzpomínky na jednom místě.
-</p>
-
-<div class="actions">
-
-<a
-class="cta"
-href="/login/"
->
-Přihlásit se
-</a>
-
-<a
-class="cta alt"
-href="#aktuality"
->
-Aktuality
-</a>
-
-</div>
-
-</div>
-
 </section>
 
-
-<section
-class="section"
-id="aktuality"
->
-
-<h2>Aktuality</h2>
-
-<p class="section-lead">
-Novinky a informace ze SMOL Klučenice.
-</p>
-
-<div
-id="news"
-class="news-grid"
->
-
-<div class="empty">
-Načítám aktuality…
-</div>
-
-</div>
-
+<section class="section" id="aktuality">
+<div class="section-head"><div><h2>Aktuality</h2><p class="lead">Novinky a informace ze SMOL Klučenice.</p></div></div>
+<div class="grid" id="news"><div class="empty">Načítám aktuality…</div></div>
 </section>
 
-
-<section
-class="section contact"
-id="kontakt"
->
-
-<h2>Kontakty</h2>
-
-<p>
-Informace a kontakty SMOL Klučenice.
-</p>
-
+<section class="section events" id="akce">
+<div class="section-head"><div><h2>Akce</h2><p class="lead">Termíny, místa a společné události.</p></div></div>
+<div class="grid" id="events"><div class="empty">Načítám akce…</div></div>
 </section>
 
+<section class="section" id="fotogalerie">
+<div class="section-head"><div><h2>Fotogalerie</h2><p class="lead">Vzpomínky z vody a společných akcí.</p></div><a class="btn" href="/login/">Členská sekce</a></div>
+<div class="gallery" id="gallery"><div class="empty">Načítám fotografie…</div></div>
+</section>
+
+<section class="section" id="kontakt">
+<div class="contact-card">
+<div><div class="kicker">SMOL Klučenice</div><h2>Kontakty</h2><p class="lead" id="contactNote">Kontaktní údaje může správce webu upravit v administraci.</p></div>
+<div class="contact-details" id="contactDetails"><div class="contact-row"><small>Informace</small><strong>Kontakty zatím nejsou vyplněné.</strong></div></div>
+</div>
+</section>
 </main>
+<footer>SMOL Klučenice · <span id="year"></span></footer>
 
+<script>
+if(/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/.test(location.hash)){
+  location.replace("/login/"+location.hash);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
 
-<script type="module">
+const esc=(v)=>String(v??"");
+const fmtDate=new Intl.DateTimeFormat("cs-CZ",{day:"numeric",month:"long",year:"numeric"});
 
-import {
-  handleAuthCallback
-} from "https://esm.sh/@netlify/identity@2.0.1";
+function empty(el,text){el.innerHTML='<div class="empty">'+text+'</div>';}
 
+async function loadJSON(url){
+  const r=await fetch(url,{cache:"no-store"});
+  if(!r.ok) throw new Error(url);
+  return r.json();
+}
 
-const hasAuthHash=
-/^#(confirmation_token|recovery_token|invite_token|email_change_token|access_token)=/
-.test(location.hash);
-
-
-if(hasAuthHash){
-
+async function loadSettings(){
   try{
-
-    const result=
-    await handleAuthCallback();
-
-    if(result?.type==="recovery"){
-
-      location.replace(
-        "/login/?mode=reset"
-      );
-
-    }else if(
-      result?.type==="invite" &&
-      result.token
-    ){
-
-      location.replace(
-        "/login/?mode=invite&token="+
-        encodeURIComponent(result.token)
-      );
-
-    }else if(result){
-
-      location.replace("/login/");
-    }
-
-  }catch(error){
-
-    location.replace(
-      "/login/?authError="+
-      encodeURIComponent(
-        error?.message ||
-        "Ověření odkazu se nepodařilo."
-      )
-    );
-  }
-}
-
-
-const newsBox=
-document.getElementById("news");
-
-
-const formatDate=
-new Intl.DateTimeFormat(
-  "cs-CZ",
-  {
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  }
-);
-
-
-function createCard(item){
-
-  const article=
-  document.createElement("article");
-
-  article.className="news-card";
-
-
-  const date=
-  document.createElement("div");
-
-  date.className="news-date";
-
-  date.textContent=
-  formatDate.format(
-    new Date(item.createdAt)
-  );
-
-
-  const title=
-  document.createElement("h3");
-
-  title.textContent=item.title;
-
-
-  const text=
-  document.createElement("p");
-
-  text.textContent=item.text;
-
-
-  article.append(
-    date,
-    title,
-    text
-  );
-
-
-  return article;
-}
-
-
-try{
-
-  const response=
-  await fetch(
-    "/.netlify/functions/news",
-    {
-      cache:"no-store"
-    }
-  );
-
-
-  if(!response.ok){
-
-    throw new Error();
-  }
-
-
-  const items=
-  await response.json();
-
-
-  newsBox.innerHTML="";
-
-
-  if(
-    !Array.isArray(items) ||
-    items.length===0
-  ){
-
-    newsBox.innerHTML=
-    '<div class="empty">Zatím zde nejsou žádné aktuality.</div>';
-
-  }else{
-
-    items
-    .slice(0,6)
-    .forEach(item=>{
-
-      newsBox.appendChild(
-        createCard(item)
-      );
-
+    const s=await loadJSON("/.netlify/functions/settings");
+    document.title=(s.siteTitle||"SMOL Klučenice");
+    document.getElementById("brandName").textContent=(s.siteTitle||"SMOL Klučenice").toUpperCase();
+    document.getElementById("heroKicker").textContent=s.kicker||"Komunita u vody";
+    const title=(s.siteTitle||"SMOL Klučenice").split(" ");
+    document.getElementById("heroTitle").innerHTML=title.length>1?esc(title[0])+"<br>"+esc(title.slice(1).join(" ")):esc(s.siteTitle);
+    document.getElementById("heroTagline").textContent=s.tagline||"";
+    document.getElementById("contactNote").textContent=s.contactNote||"Kontaktní údaje SMOL Klučenice.";
+    const rows=[];
+    if(s.contactName) rows.push(["Kontakt",s.contactName,null]);
+    if(s.contactEmail) rows.push(["E-mail",s.contactEmail,"mailto:"+s.contactEmail]);
+    if(s.contactPhone) rows.push(["Telefon",s.contactPhone,"tel:"+s.contactPhone.replace(/\s+/g,"")]);
+    const box=document.getElementById("contactDetails");
+    if(!rows.length){box.innerHTML='<div class="contact-row"><small>Informace</small><strong>Kontakty zatím nejsou vyplněné.</strong></div>';return;}
+    box.innerHTML="";
+    rows.forEach(([label,value,href])=>{
+      const row=document.createElement("div");row.className="contact-row";
+      const small=document.createElement("small");small.textContent=label;
+      const strong=document.createElement("strong");
+      if(href){const a=document.createElement("a");a.href=href;a.textContent=value;strong.appendChild(a);}else strong.textContent=value;
+      row.append(small,strong);box.appendChild(row);
     });
-  }
-
-}catch(error){
-
-  newsBox.innerHTML=
-  '<div class="empty">Aktuality jsou dočasně nedostupné.</div>';
+  }catch(_){}
 }
 
-</script>
+async function loadNews(){
+  const box=document.getElementById("news");
+  try{
+    const items=await loadJSON("/.netlify/functions/news");box.innerHTML="";
+    if(!items.length){empty(box,"Zatím zde nejsou žádné aktuality.");return;}
+    items.slice(0,6).forEach(item=>{
+      const card=document.createElement("article");card.className="card";
+      const meta=document.createElement("div");meta.className="meta";meta.textContent=fmtDate.format(new Date(item.createdAt));
+      const h=document.createElement("h3");h.textContent=item.title;
+      const p=document.createElement("p");p.textContent=item.text;
+      card.append(meta,h,p);box.appendChild(card);
+    });
+  }catch(_){empty(box,"Aktuality jsou dočasně nedostupné.");}
+}
 
+async function loadEvents(){
+  const box=document.getElementById("events");
+  try{
+    const items=await loadJSON("/.netlify/functions/events");box.innerHTML="";
+    if(!items.length){empty(box,"Zatím nejsou naplánované žádné akce.");return;}
+    items.slice(0,6).forEach(item=>{
+      const card=document.createElement("article");card.className="card";
+      const meta=document.createElement("div");meta.className="meta";meta.textContent=fmtDate.format(new Date(item.date+"T12:00:00"))+(item.place?" · "+item.place:"");
+      const h=document.createElement("h3");h.textContent=item.title;
+      const p=document.createElement("p");p.textContent=item.text;
+      card.append(meta,h,p);box.appendChild(card);
+    });
+  }catch(_){empty(box,"Akce jsou dočasně nedostupné.");}
+}
+
+async function loadGallery(){
+  const box=document.getElementById("gallery");
+  try{
+    const items=await loadJSON("/.netlify/functions/gallery");box.innerHTML="";
+    if(!items.length){empty(box,"Fotogalerie zatím čeká na první fotografie.");return;}
+    items.slice(0,12).forEach(item=>{
+      const card=document.createElement("article");card.className="photo";
+      const img=document.createElement("img");img.loading="lazy";img.alt=item.title||"Fotografie";img.src="/.netlify/functions/gallery?id="+encodeURIComponent(item.id);
+      const info=document.createElement("div");info.className="photo-info";
+      const strong=document.createElement("strong");strong.textContent=item.title||"Fotografie";info.appendChild(strong);
+      if(item.caption){const p=document.createElement("p");p.textContent=item.caption;info.appendChild(p);}
+      card.append(img,info);box.appendChild(card);
+    });
+  }catch(_){empty(box,"Fotogalerie je dočasně nedostupná.");}
+}
+
+Promise.allSettled([loadSettings(),loadNews(),loadEvents(),loadGallery()]);
+</script>
 </body>
 </html>
