@@ -101,7 +101,7 @@ main{margin-top:15px}
 
 <header>
 <div class="brand">⚓ SMOL ADMINISTRACE</div>
-<button id="logout">Odhlásit</button>
+<button id="logout" type="button">Odhlásit</button>
 </header>
 
 <main>
@@ -109,7 +109,7 @@ main{margin-top:15px}
 <div class="box">
 <h1>Administrace</h1>
 <p id="who" class="small">Ověřuji přihlášení…</p>
-<span class="pill">Správce webu</span>
+<span class="pill">Správce webu</span><div class="small" style="margin-top:10px;font-size:11px">verze 5.2</div>
 </div>
 
 <section class="editor" id="newsEditor">
@@ -212,26 +212,41 @@ Aktuality</button>
 
 </main>
 
+<script>
+(function () {
+  const button = document.getElementById("logout");
+  if (!button) return;
+
+  button.addEventListener("click", async function () {
+    button.disabled = true;
+    button.textContent = "Odhlašuji…";
+
+    try {
+      await fetch("/.netlify/functions/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "content-type": "application/json"
+        },
+        cache: "no-store"
+      });
+    } catch (error) {
+      console.error("Logout request failed:", error);
+    } finally {
+      window.location.href = "/login/?loggedOut=1";
+    }
+  });
+})();
+</script>
+
 <script type="module">
 
-import { getUser, logout } from "https://esm.sh/@netlify/identity@2.0.1";
+import { getUser } from "https://esm.sh/@netlify/identity@2.0.1";
 
 const NEWS_API="/.netlify/functions/news";
 const EVENTS_API="/.netlify/functions/events";
 const $=s=>document.querySelector(s);
 
-$("#logout").addEventListener("click", async () => {
-  const button = $("#logout");
-  button.disabled = true;
-  button.textContent = "Odhlašuji…";
-  try {
-    await logout();
-  } catch (error) {
-    console.error("Logout error:", error);
-  } finally {
-    window.location.replace("/login/");
-  }
-});
 
 let newsItems=[];
 let newsEditingId=null;
