@@ -69,7 +69,7 @@ button,.btnlink{width:100%;min-height:50px;border:0;border-radius:999px;backgrou
 </div>
 
 <script type="module">
-import { login, logout, requestPasswordRecovery, handleAuthCallback, updateUser, getUser, acceptInvite } from 'https://esm.sh/@netlify/identity@2.0.1';
+import { login, logout, hydrateSession, requestPasswordRecovery, handleAuthCallback, updateUser, getUser, acceptInvite } from 'https://esm.sh/@netlify/identity@2.0.1';
 
 const $=s=>document.querySelector(s);
 const panels=['loginPanel','forgotPanel','resetPanel','invitePanel'];
@@ -77,6 +77,11 @@ function showPanel(id){panels.forEach(p=>$('#'+p).classList.toggle('active',p===
 function clearMsg(){const m=$('#msg');m.className='msg';m.textContent='';}
 function message(text,type='ok'){const m=$('#msg');m.textContent=text;m.className='msg show '+type;}
 function busy(btn,on){btn.disabled=on;}
+function destination(user){
+  const roles=user?.roles||user?.appMetadata?.roles||[];
+  const email=String(user?.email||'').toLowerCase();
+  return email==='tomk19@seznam.cz'||roles.includes('admin')||roles.includes('administrátor')?'/admin/':'/members/';
+}
 function friendly(err){const raw=String(err?.message||err||'Nastala chyba.');if(/invalid login|invalid credentials/i.test(raw))return 'E-mail nebo heslo není správné.';if(/rate|too many|429/i.test(raw))return 'Požadavek byl odeslán příliš často. Zkus to později.';if(/expired/i.test(raw))return 'Odkaz už vypršel. Pošli si nový reset hesla.';return raw;}
 
 const params=new URLSearchParams(location.search);
@@ -102,14 +107,14 @@ try{
 const mode=new URLSearchParams(location.search).get('mode');
 if(mode==='reset') showPanel('resetPanel');
 if(mode==='invite') showPanel('invitePanel');
-if(!mode && !loggedOut){try{const user=await getUser();if(user) location.replace('/admin/');}catch(_){} }
+if(!mode && !loggedOut){try{await hydrateSession();const user=await getUser();if(user) location.replace(destination(user));}catch(_){} }
 
 $('#forgotBtn').onclick=()=>{ $('#forgotEmail').value=$('#email').value; showPanel('forgotPanel'); };
 $('#backLogin').onclick=()=>showPanel('loginPanel');
 
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();clearMsg();busy($('#loginSubmit'),true);
-  try{await login($('#email').value.trim(),$('#password').value);location.replace('/admin/');}
+  try{const user=await login($('#email').value.trim(),$('#password').value);location.replace(destination(user));}
   catch(err){message(friendly(err),'error');busy($('#loginSubmit'),false);}
 });
 
@@ -124,7 +129,7 @@ $('#resetForm').addEventListener('submit',async e=>{
   e.preventDefault();clearMsg();const a=$('#newPassword').value,b=$('#newPassword2').value;
   if(a!==b){message('Hesla se neshodují.','error');return;}
   busy($('#resetSubmit'),true);
-  try{await updateUser({password:a});message('Heslo bylo změněno. Přesměrovávám do administrace…','ok');setTimeout(()=>location.replace('/admin/'),700);}
+  try{await updateUser({password:a});const user=await getUser();message('Heslo bylo změněno. Přesměrovávám…','ok');setTimeout(()=>location.replace(destination(user)),700);}
   catch(err){message(friendly(err),'error');busy($('#resetSubmit'),false);}
 });
 
@@ -132,7 +137,7 @@ $('#inviteForm').addEventListener('submit',async e=>{
   e.preventDefault();clearMsg();const token=new URLSearchParams(location.search).get('token');
   if(!token){message('Pozvánka neobsahuje platný token.','error');return;}
   busy($('#inviteSubmit'),true);
-  try{await acceptInvite(token,$('#invitePassword').value);message('Účet je připraven. Přesměrovávám…','ok');setTimeout(()=>location.replace('/admin/'),700);}
+  try{const user=await acceptInvite(token,$('#invitePassword').value);message('Účet je připraven. Přesměrovávám…','ok');setTimeout(()=>location.replace(destination(user)),700);}
   catch(err){message(friendly(err),'error');busy($('#inviteSubmit'),false);}
 });
 </script>
