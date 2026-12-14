@@ -220,6 +220,19 @@ const NEWS_API="/.netlify/functions/news";
 const EVENTS_API="/.netlify/functions/events";
 const $=s=>document.querySelector(s);
 
+$("#logout").addEventListener("click", async () => {
+  const button = $("#logout");
+  button.disabled = true;
+  button.textContent = "Odhlašuji…";
+  try {
+    await logout();
+  } catch (error) {
+    console.error("Logout error:", error);
+  } finally {
+    window.location.replace("/login/");
+  }
+});
+
 let newsItems=[];
 let newsEditingId=null;
 let eventItems=[];
@@ -512,7 +525,12 @@ $("#eventSave").disabled=false;
 $("#eventCancel").onclick=resetEventForm;
 
 try{
-const user=await getUser();
+const user=await Promise.race([
+  getUser(),
+  new Promise((_, reject) =>
+    setTimeout(() => reject(new Error("Ověření přihlášení trvá příliš dlouho.")), 8000)
+  )
+]);
 
 if(!user){
 location.replace("/login/");
@@ -535,13 +553,9 @@ await loadNews();
 }
 }catch(error){
 console.error(error);
-$("#newsList").innerHTML="<p>Aktuality se nepodařilo načíst.</p>";
+$("#who").textContent="Přihlášení se nepodařilo ověřit.";
+$("#newsList").innerHTML="<p>Aktuality se nepodařilo načíst. Zkus obnovit stránku nebo se odhlásit a přihlásit znovu.</p>";
 }
-
-$("#logout").addEventListener("click",async()=>{
-try{await logout();}
-finally{location.replace("/");}
-});
 
 </script>
 
